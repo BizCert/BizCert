@@ -3,8 +3,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>BizCert Directory | Certified Business Courses for Students</title>
-    <meta name="description" content="Curated directory of 30+ verified, certificate-granting business courses for university students across Consulting, Finance, Strategy, Marketing, Operations, and Data.">
+    <title>BizCert Directory | Certified Business Courses & Learning Paths</title>
+    <meta name="description" content="Curated directory of 64 verified business courses and 12 structured Learning Paths (Free & Paid/Mixed) for university students.">
 
     <!-- Google Fonts: Plus Jakarta Sans & Inter -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -36,23 +36,14 @@
     </script>
 
     <style>
-        html {
-            scroll-behavior: smooth;
-        }
+        html { scroll-behavior: smooth; }
         body {
             background-color: #F7F8FC;
             color: #1E1B2E;
             overflow-x: hidden;
         }
-
-        /* Hide scrollbars on horizontal filter pills */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
-        }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
-        }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
 
         /* Hero Gradient + Diagonal Light Beams (Fluido Style) */
         .hero-fluido {
@@ -145,6 +136,22 @@
             box-shadow: 0 28px 65px -12px rgba(24, 12, 72, 0.34), 0 0 0 8px rgba(255, 255, 255, 0.12);
             transition: transform 0.3s ease;
         }
+
+        /* Timeline Connector for Learning Path Roadmap */
+        .roadmap-line {
+            position: absolute;
+            left: 23px;
+            top: 28px;
+            bottom: 28px;
+            width: 3px;
+            background: linear-gradient(180deg, var(--path-accent, #4B1EE8) 0%, #E2E8F0 100%);
+            border-radius: 9999px;
+        }
+        @media (min-width: 640px) {
+            .roadmap-line {
+                left: 27px;
+            }
+        }
     </style>
 </head>
 <body class="min-h-screen flex flex-col antialiased selection:bg-aqua/30 selection:text-ink">
@@ -156,7 +163,7 @@
         <div class="hero-beam-1"></div>
         <div class="hero-beam-2"></div>
 
-        <!-- Top Navigation -->
+        <!-- Top Navigation (Add Course Button Removed) -->
         <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex items-center justify-between relative z-20">
             <a href="#" class="flex items-center gap-2.5 group">
                 <span class="w-9 h-9 rounded-xl bg-white/15 backdrop-blur-xs border border-white/25 flex items-center justify-center font-display font-extrabold text-lg text-aqua">B</span>
@@ -164,14 +171,15 @@
             </a>
 
             <div class="hidden md:flex items-center gap-7 text-xs font-display font-bold text-white/85">
+                <a href="#learning-paths" class="hover:text-aqua transition-colors">Learning Paths</a>
                 <a href="#directory" class="hover:text-white transition-colors">All Courses</a>
                 <button id="navFreeBtn" type="button" class="hover:text-aqua transition-colors cursor-pointer">Free Certificates</button>
                 <button id="navConsultingBtn" type="button" class="hover:text-aqua transition-colors cursor-pointer">Consulting Prep</button>
             </div>
 
-            <button id="openAddModalBtn" type="button" class="px-5 py-2.5 rounded-full bg-white text-royal hover:bg-aqua hover:text-ink font-display font-extrabold text-xs shadow-lg transition-all cursor-pointer">
-                + Add Course
-            </button>
+            <a href="#learning-paths" class="px-5 py-2.5 rounded-full bg-white text-royal hover:bg-aqua hover:text-ink font-display font-extrabold text-xs shadow-lg transition-all cursor-pointer">
+                Start a Path &rarr;
+            </a>
         </nav>
 
         <!-- Hero Content + Interactive Phone Carousel -->
@@ -182,7 +190,7 @@
                 <div class="lg:col-span-7 text-center lg:text-left">
                     <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/12 border border-white/20 text-xs font-display font-bold text-aqua mb-5">
                         <span class="w-2 h-2 rounded-full bg-aqua animate-pulse"></span>
-                        <span id="heroCourseCountBadge">30 Verified Business Credentials</span>
+                        <span id="heroCourseCountBadge">64 Verified Business Credentials &bull; 12 Learning Paths</span>
                     </div>
 
                     <h1 class="font-display font-extrabold text-3xl sm:text-5xl lg:text-[3.35rem] leading-[1.1] tracking-tight">
@@ -190,36 +198,32 @@
                     </h1>
 
                     <p class="mt-5 text-sm sm:text-base text-white/85 max-w-xl mx-auto lg:mx-0 leading-relaxed">
-                        Compare curated programs from McKinsey, Yale, BCG, Wharton, and Google. Filter by tuition cost, focus track, and maximum study hours to build a standout CV.
+                        Choose from 12 interactive Learning Paths (Free &amp; Paid/Mixed), track your progress step by step with checkboxes, or browse all 64 curated courses.
                     </p>
 
                     <div class="mt-8 flex flex-wrap items-center justify-center lg:justify-start gap-3.5">
-                        <a href="#directory" class="px-7 py-3.5 rounded-full bg-aqua hover:bg-white text-ink font-display font-extrabold text-xs sm:text-sm shadow-xl transition-all">
-                            Browse All 30 Courses
+                        <a href="#learning-paths" class="px-7 py-3.5 rounded-full bg-aqua hover:bg-white text-ink font-display font-extrabold text-xs sm:text-sm shadow-xl transition-all">
+                            Explore Learning Paths
                         </a>
-                        <button id="heroQuickFreeBtn" type="button" class="px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-white/30 text-white font-display font-bold text-xs sm:text-sm backdrop-blur-xs transition-all cursor-pointer">
-                            Show Free Only
-                        </button>
+                        <a href="#directory" class="px-7 py-3.5 rounded-full bg-white/12 hover:bg-white/20 border border-white/30 text-white font-display font-bold text-xs sm:text-sm backdrop-blur-xs transition-all">
+                            Browse All 64 Courses
+                        </a>
                     </div>
                 </div>
 
                 <!-- Right Interactive Smartphone Track Explorer -->
                 <div class="lg:col-span-5 flex flex-col items-center">
                     <div class="flex items-center gap-3 sm:gap-4">
-                        <!-- Prev Slide Arrow -->
                         <button id="phonePrevBtn" type="button" aria-label="Previous career track" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white hover:text-royal border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="15 18 9 12 15 6"></polyline></svg>
                         </button>
 
-                        <!-- Smartphone Shell -->
                         <div class="phone-shell w-[285px] sm:w-[310px] p-4 text-ink">
-                            <!-- Speaker Notch -->
                             <div class="flex items-center justify-center gap-2 mb-3">
                                 <span class="w-2 h-2 rounded-full bg-slate-200"></span>
                                 <span class="w-12 h-1.5 rounded-full bg-slate-200"></span>
                             </div>
 
-                            <!-- Track Header -->
                             <div class="bg-canvas rounded-2xl p-3.5 border border-slate-100 mb-3">
                                 <div class="flex items-center justify-between gap-2">
                                     <span id="phoneTrackIndex" class="text-[10px] font-display font-extrabold tracking-wider text-royal">01 / CONSULTING TRACK</span>
@@ -228,18 +232,13 @@
                                 <h2 id="phoneTrackTitle" class="font-display font-extrabold text-base text-ink mt-1">Consulting &amp; MBB Prep</h2>
                             </div>
 
-                            <!-- Interactive Course Rows inside Phone -->
-                            <div id="phoneCourseList" class="space-y-2.5">
-                                <!-- Populated by JS -->
-                            </div>
+                            <div id="phoneCourseList" class="space-y-2.5"></div>
 
-                            <!-- Apply Track Filter CTA -->
                             <button id="phoneApplyTrackBtn" type="button" class="mt-3.5 w-full py-2.5 px-3 rounded-xl bg-royal hover:bg-electric text-white font-display font-bold text-xs flex items-center justify-center gap-1.5 transition-colors cursor-pointer">
                                 <span id="phoneApplyLabel">Filter All Consulting Courses</span>
                                 <span>&darr;</span>
                             </button>
 
-                            <!-- Home Reset Button -->
                             <div class="mt-3 flex justify-center">
                                 <button id="phoneHomeResetBtn" type="button" title="Reset all filters" aria-label="Reset all filters" class="w-8 h-8 rounded-full border-2 border-slate-200 hover:border-royal flex items-center justify-center transition-colors cursor-pointer">
                                     <span class="w-2.5 h-2.5 rounded-xs border border-slate-300"></span>
@@ -247,13 +246,11 @@
                             </div>
                         </div>
 
-                        <!-- Next Slide Arrow -->
                         <button id="phoneNextBtn" type="button" aria-label="Next career track" class="w-10 h-10 rounded-full bg-white/15 hover:bg-white hover:text-royal border border-white/25 text-white flex items-center justify-center transition-all cursor-pointer shrink-0">
                             <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><polyline points="9 18 15 12 9 6"></polyline></svg>
                         </button>
                     </div>
 
-                    <!-- Pagination Dots -->
                     <div class="mt-4 flex items-center gap-2">
                         <button type="button" data-slide="0" aria-label="Slide 1" class="phone-dot w-2.5 h-2.5 rounded-full bg-aqua scale-125 transition-all cursor-pointer"></button>
                         <button type="button" data-slide="1" aria-label="Slide 2" class="phone-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer"></button>
@@ -272,9 +269,49 @@
     </header>
 
     <!-- ===================================================================== -->
+    <!-- LEARNING PATHS: OVERVIEW LIST -> CLICK TO OPEN INTERACTIVE ROADMAP    -->
+    <!-- ===================================================================== -->
+    <section id="learning-paths" class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-16 relative z-30">
+        <!-- Overview Header -->
+        <div id="lpOverviewHeader" class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-7">
+            <div>
+                <span class="text-xs font-display font-extrabold uppercase tracking-wider text-royal">Structured Roadmaps</span>
+                <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">12 Curated Learning Paths</h2>
+                <p class="text-xs sm:text-sm text-slatecopy mt-1 max-w-2xl">
+                    Click any Learning Path below to open the full step-by-step roadmap. Check off completed courses, practical Action challenges, and Networking steps — your progress is saved locally in your browser.
+                </p>
+            </div>
+
+            <!-- Filter Overview: All / Free / Paid+Mixed -->
+            <div class="inline-flex items-center p-1 rounded-xl bg-white border border-slate-200/80 shadow-2xs shrink-0 self-start md:self-auto">
+                <button type="button" data-lpfilter="all" class="lp-overview-filter px-3.5 py-2 text-xs font-display font-bold rounded-lg bg-royal text-white shadow-xs transition-all cursor-pointer">
+                    All (12)
+                </button>
+                <button type="button" data-lpfilter="Free" class="lp-overview-filter px-3.5 py-2 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer">
+                    100% Free (6)
+                </button>
+                <button type="button" data-lpfilter="Paid / Mixed" class="lp-overview-filter px-3.5 py-2 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer">
+                    Paid / Mixed (6)
+                </button>
+            </div>
+        </div>
+
+        <!-- 12 Learning Paths Overview Grid -->
+        <div id="lpListGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5"></div>
+
+        <!-- Active Learning Path Detailed Roadmap View (Hidden until a path is clicked) -->
+        <div id="lpDetailView" class="hidden"></div>
+    </section>
+
+    <!-- ===================================================================== -->
     <!-- MAIN DIRECTORY & CLEAN STRUCTURED FILTER BAR                          -->
     <!-- ===================================================================== -->
-    <main id="directory" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 -mt-4 sm:-mt-6 relative z-30 pb-20">
+    <main id="directory" class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 relative z-30 pb-20">
+        <div class="mb-5">
+            <span class="text-xs font-display font-extrabold uppercase tracking-wider text-royal">Full Catalog</span>
+            <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink mt-1">All Certified Business Courses</h2>
+        </div>
+
         <!-- Clean 12-Column Filter Bar -->
         <section aria-label="Course Filters" class="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-4 sm:p-5 mb-6">
             <div class="grid grid-cols-1 md:grid-cols-12 gap-3 items-center">
@@ -297,32 +334,28 @@
 
                     <div id="focusDropdownMenu" class="hidden absolute left-0 right-0 mt-1.5 bg-white rounded-xl border border-slate-200 shadow-xl py-1.5 z-40">
                         <button type="button" data-focus="all" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-bold text-royal bg-royal/5 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-royal"></span>
-                            <span>All Focus Tracks</span>
+                            <span class="w-2 h-2 rounded-full bg-royal"></span><span>All Focus Tracks</span>
                         </button>
                         <button type="button" data-focus="Consulting" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-orange-500"></span>
-                            <span>Consulting</span>
+                            <span class="w-2 h-2 rounded-full bg-orange-500"></span><span>Consulting</span>
                         </button>
                         <button type="button" data-focus="Finance" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-cyan-500"></span>
-                            <span>Finance</span>
+                            <span class="w-2 h-2 rounded-full bg-cyan-500"></span><span>Finance</span>
                         </button>
                         <button type="button" data-focus="Strategy" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-pink-600"></span>
-                            <span>Strategy</span>
+                            <span class="w-2 h-2 rounded-full bg-pink-600"></span><span>Strategy</span>
                         </button>
                         <button type="button" data-focus="Marketing" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-purple-600"></span>
-                            <span>Marketing</span>
+                            <span class="w-2 h-2 rounded-full bg-purple-600"></span><span>Marketing</span>
                         </button>
                         <button type="button" data-focus="Operations" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
-                            <span>Operations</span>
+                            <span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>Operations</span>
                         </button>
                         <button type="button" data-focus="Data & Tech" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
-                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span>
-                            <span>Data &amp; Tech</span>
+                            <span class="w-2 h-2 rounded-full bg-indigo-600"></span><span>Data &amp; Tech</span>
+                        </button>
+                        <button type="button" data-focus="Networking" class="focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer">
+                            <span class="w-2 h-2 rounded-full bg-amber-500"></span><span>Networking</span>
                         </button>
                     </div>
                 </div>
@@ -354,7 +387,7 @@
             <!-- Subtle Status & View Switcher Row -->
             <div class="mt-3.5 pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
                 <div class="flex items-center gap-3">
-                    <p id="resultsCount" class="text-xs text-slatecopy">Showing <strong class="font-display font-bold text-ink">30</strong> of 30 certified courses</p>
+                    <p id="resultsCount" class="text-xs text-slatecopy">Showing <strong class="font-display font-bold text-ink">64</strong> of 64 certified courses</p>
                     <button id="resetFiltersBtn" type="button" class="hidden text-xs font-display font-bold text-royal hover:underline cursor-pointer">Reset filters</button>
                 </div>
 
@@ -372,9 +405,7 @@
         </section>
 
         <!-- Cards Grid View -->
-        <section id="coursesGrid" aria-label="Course Cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            <!-- Populated by JS -->
-        </section>
+        <section id="coursesGrid" aria-label="Course Cards" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6"></section>
 
         <!-- Compact List View -->
         <section id="coursesTableWrap" aria-label="Course List" class="hidden bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
@@ -389,9 +420,7 @@
                             <th class="py-3.5 px-5 text-right">Link</th>
                         </tr>
                     </thead>
-                    <tbody id="coursesTableBody" class="divide-y divide-slate-100">
-                        <!-- Populated by JS -->
-                    </tbody>
+                    <tbody id="coursesTableBody" class="divide-y divide-slate-100"></tbody>
                 </table>
             </div>
         </section>
@@ -406,207 +435,312 @@
         </div>
     </main>
 
-    <!-- ===================================================================== -->
-    <!-- FOOTER                                                                -->
-    <!-- ===================================================================== -->
+    <!-- FOOTER -->
     <footer class="bg-white border-t border-slate-200/80 py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-slatecopy">
             <div class="flex items-center gap-2">
                 <span class="font-display font-extrabold text-sm text-ink">BizCert<span class="text-royal">.</span></span>
-                <span>| Curated Certified Business Programs for University Students</span>
+                <span>| Curated Certified Business Programs &amp; Learning Paths for Students</span>
             </div>
-            <div>All listed programs award verified completion certificates or digital badges.</div>
+            <div>All Learning Paths use explicit single-course links from the verified Excel directory.</div>
         </div>
     </footer>
 
-    <!-- ===================================================================== -->
-    <!-- ADD COURSE MODAL                                                      -->
-    <!-- ===================================================================== -->
-    <div id="addCourseModal" class="hidden fixed inset-0 z-50 bg-ink/60 backdrop-blur-xs flex items-center justify-center p-4">
-        <div class="bg-white rounded-3xl max-w-lg w-full p-6 sm:p-8 shadow-2xl border border-slate-100 relative">
-            <div class="flex items-center justify-between mb-5">
-                <div>
-                    <span class="text-[11px] font-display font-extrabold uppercase tracking-wider text-royal">Directory Contribution</span>
-                    <h3 class="font-display font-extrabold text-xl text-ink">Add Certified Course</h3>
-                </div>
-                <button id="closeAddModalBtn" type="button" aria-label="Close modal" class="w-9 h-9 rounded-full bg-slate-100 hover:bg-slate-200 flex items-center justify-center text-ink font-bold cursor-pointer">&times;</button>
-            </div>
-
-            <form id="addCourseForm" class="space-y-4">
-                <div>
-                    <label class="block text-xs font-display font-bold text-ink mb-1">Course Title *</label>
-                    <input id="newTitle" type="text" required placeholder="e.g. McKinsey Forward Program" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                </div>
-
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                    <div>
-                        <label class="block text-xs font-display font-bold text-ink mb-1">Provider / University *</label>
-                        <input id="newProvider" type="text" required placeholder="e.g. McKinsey & Company" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-display font-bold text-ink mb-1">Focus Area *</label>
-                        <select id="newFocus" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                            <option value="Consulting">Consulting</option>
-                            <option value="Finance">Finance</option>
-                            <option value="Strategy">Strategy</option>
-                            <option value="Marketing">Marketing</option>
-                            <option value="Operations">Operations</option>
-                            <option value="Data & Tech">Data &amp; Tech</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div class="grid grid-cols-3 gap-3">
-                    <div>
-                        <label class="block text-xs font-display font-bold text-ink mb-1">Hours *</label>
-                        <input id="newHours" type="number" min="1" max="300" required value="15" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-display font-bold text-ink mb-1">Weeks *</label>
-                        <input id="newWeeks" type="number" min="1" max="52" required value="3" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                    </div>
-                    <div>
-                        <label class="block text-xs font-display font-bold text-ink mb-1">Tuition *</label>
-                        <select id="newCost" class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                            <option value="free">Free</option>
-                            <option value="paid">Paid / Aid</option>
-                        </select>
-                    </div>
-                </div>
-
-                <div>
-                    <label class="block text-xs font-display font-bold text-ink mb-1">Course URL *</label>
-                    <input id="newUrl" type="url" required placeholder="https://..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal">
-                </div>
-
-                <div>
-                    <label class="block text-xs font-display font-bold text-ink mb-1">Short Description *</label>
-                    <textarea id="newDesc" rows="2" required placeholder="Key skills and certificate details for students..." class="w-full px-3.5 py-2.5 rounded-xl bg-canvas border border-slate-200 text-sm focus:outline-none focus:border-royal"></textarea>
-                </div>
-
-                <div class="pt-2 flex items-center justify-end gap-3">
-                    <button type="button" id="cancelAddModalBtn" class="px-4 py-2.5 rounded-full text-xs font-display font-bold text-slatecopy hover:text-ink cursor-pointer">Cancel</button>
-                    <button type="submit" class="px-6 py-2.5 rounded-full bg-royal hover:bg-electric text-white text-xs font-display font-bold shadow-md cursor-pointer">Add to Directory</button>
-                </div>
-            </form>
-        </div>
-    </div>
-
-    <!-- ===================================================================== -->
-    <!-- APPLICATION LOGIC (30 CURATED COURSES + PHONE CAROUSEL + FILTERS)     -->
-    <!-- ===================================================================== -->
     <script>
         (function () {
-            // 1. Category Design System (Harmonized with Fluido + Soft-Architectural Option B)
             const categoryMeta = {
-                "Consulting": {
-                    accent: "#F97316",
-                    softBg: "#FFF7ED",
-                    iconBg: "linear-gradient(135deg, #FF9A76 0%, #F97316 100%)",
-                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>`
-                },
-                "Finance": {
-                    accent: "#06B6D4",
-                    softBg: "#ECFEFF",
-                    iconBg: "linear-gradient(135deg, #4FD1F9 0%, #06B6D4 100%)",
-                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>`
-                },
-                "Strategy": {
-                    accent: "#C13584",
-                    softBg: "#FDF2F8",
-                    iconBg: "linear-gradient(135deg, #F472B6 0%, #C13584 100%)",
-                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>`
-                },
-                "Marketing": {
-                    accent: "#7C2AE8",
-                    softBg: "#F5F3FF",
-                    iconBg: "linear-gradient(135deg, #A855F7 0%, #7C2AE8 100%)",
-                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>`
-                },
-                "Operations": {
-                    accent: "#10B981",
-                    softBg: "#ECFDF5",
-                    iconBg: "linear-gradient(135deg, #34D399 0%, #10B981 100%)",
-                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>`
-                },
-                "Data & Tech": {
-                    accent: "#4B1EE8",
-                    softBg: "#EEF2FF",
-                    iconBg: "linear-gradient(135deg, #818CF8 0%, #4B1EE8 100%)",
-                    svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>`
-                }
+                "Consulting": { accent: "#F97316", softBg: "#FFF7ED", iconBg: "linear-gradient(135deg, #FF9A76 0%, #F97316 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>` },
+                "Finance": { accent: "#06B6D4", softBg: "#ECFEFF", iconBg: "linear-gradient(135deg, #4FD1F9 0%, #06B6D4 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polyline points="23 6 13.5 15.5 8.5 10.5 1 18"/><polyline points="17 6 23 6 23 12"/></svg>` },
+                "Strategy": { accent: "#C13584", softBg: "#FDF2F8", iconBg: "linear-gradient(135deg, #F472B6 0%, #C13584 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><polygon points="16.24 7.76 14.12 14.12 7.76 16.24 9.88 9.88 16.24 7.76"/></svg>` },
+                "Marketing": { accent: "#7C2AE8", softBg: "#F5F3FF", iconBg: "linear-gradient(135deg, #A855F7 0%, #7C2AE8 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M3 11l18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/></svg>` },
+                "Sales": { accent: "#E11D48", softBg: "#FFF1F2", iconBg: "linear-gradient(135deg, #FB7185 0%, #E11D48 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>` },
+                "Operations": { accent: "#10B981", softBg: "#ECFDF5", iconBg: "linear-gradient(135deg, #34D399 0%, #10B981 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>` },
+                "Data & Tech": { accent: "#4B1EE8", softBg: "#EEF2FF", iconBg: "linear-gradient(135deg, #818CF8 0%, #4B1EE8 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>` },
+                "Data Analysis": { accent: "#4B1EE8", softBg: "#EEF2FF", iconBg: "linear-gradient(135deg, #818CF8 0%, #4B1EE8 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><line x1="18" y1="20" x2="18" y2="10"/><line x1="12" y1="20" x2="12" y2="4"/><line x1="6" y1="20" x2="6" y2="14"/></svg>` },
+                "Networking": { accent: "#F59E0B", softBg: "#FFFBEB", iconBg: "linear-gradient(135deg, #FBBF24 0%, #F59E0B 100%)", svg: `<svg class="w-5 h-5 text-white" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>` }
             };
 
-            // 2. 30 Verified, Certificate-Granting Business Courses
-            const initialCourses = [
-                { id: 1, title: "McKinsey Forward Program", provider: "McKinsey & Company", focus: "Consulting", hours: 40, weeks: 10, isFree: true, costLabel: "Free", cert: "McKinsey Digital Badge", url: "https://www.mckinsey.com/forward/overview", desc: "Structured problem-solving, structured communication, adaptability, and digital leadership toolkit designed for emerging talent." },
-                { id: 2, title: "Management Consulting Specialization", provider: "Emory University / Coursera", focus: "Consulting", hours: 40, weeks: 5, isFree: false, costLabel: "Paid / Aid", cert: "Verified Certificate", url: "https://www.coursera.org/specializations/management-consulting", desc: "Comprehensive training in consulting frameworks, client scoping, issue trees, and executive storytelling taught by former MBB consultants." },
-                { id: 3, title: "BCG Strategy Consulting Job Simulation", provider: "Boston Consulting Group / Forage", focus: "Consulting", hours: 6, weeks: 1, isFree: true, costLabel: "Free", cert: "BCG Completion Cert", url: "https://www.theforage.com/", desc: "Conduct market research, analyze client profitability drivers, and synthesize strategic recommendations in a realistic BCG case." },
-                { id: 4, title: "Bain & Company Strategy Simulation", provider: "Bain & Company / Forage", focus: "Consulting", hours: 5, weeks: 1, isFree: true, costLabel: "Free", cert: "Bain Completion Cert", url: "https://www.theforage.com/", desc: "Build growth models, evaluate market entry options, and prepare slide-ready insights modeled on Bain associate workflows." },
-                { id: 5, title: "Deloitte Strategy & Analytics Simulation", provider: "Deloitte / Forage", focus: "Consulting", hours: 6, weeks: 1, isFree: true, costLabel: "Free", cert: "Deloitte Certificate", url: "https://www.theforage.com/", desc: "Solve cross-functional business transformation challenges combining commercial strategy with quantitative data modeling." },
-                { id: 6, title: "Financial Markets (with Honors)", provider: "Yale University / Coursera", focus: "Finance", hours: 33, weeks: 7, isFree: false, costLabel: "Paid / Aid", cert: "Yale / Coursera Cert", url: "https://www.coursera.org/learn/financial-markets-global", desc: "Prof. Robert Shiller's acclaimed course covering behavioral finance, risk management, banking, insurance, and capital markets." },
-                { id: 7, title: "Corporate Finance Essentials", provider: "IESE Business School / Coursera", focus: "Finance", hours: 14, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "IESE Certificate", url: "https://www.coursera.org/learn/corporate-finance-essentials", desc: "Master capital budgeting, NPV, IRR, WACC, and corporate valuation concepts essential for finance and consulting interviews." },
-                { id: 8, title: "Financial Modeling & Valuation (FMVA) Prep", provider: "Corporate Finance Institute", focus: "Finance", hours: 12, weeks: 2, isFree: true, costLabel: "Free", cert: "CFI Digital Certificate", url: "https://corporatefinanceinstitute.com/", desc: "Hands-on Excel three-statement financial modeling, DCF valuation, and accounting fundamentals for aspiring analysts." },
-                { id: 9, title: "J.P. Morgan Investment Banking Simulation", provider: "J.P. Morgan / Forage", focus: "Finance", hours: 7, weeks: 1, isFree: true, costLabel: "Free", cert: "JPMorgan Certificate", url: "https://www.theforage.com/", desc: "Identify M&A targets, run comparable company multiples, and build a DCF valuation summary for an executive pitch." },
-                { id: 10, title: "Goldman Sachs Operations & FinTech Prep", provider: "Goldman Sachs / Forage", focus: "Finance", hours: 5, weeks: 1, isFree: true, costLabel: "Free", cert: "Goldman Sachs Cert", url: "https://www.theforage.com/", desc: "Explore institutional trade lifecycle management, risk controls, and modern financial market infrastructure." },
-                { id: 11, title: "Business & Financial Modeling Specialization", provider: "Wharton Online / Coursera", focus: "Finance", hours: 45, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "Wharton Certificate", url: "https://www.coursera.org/specializations/wharton-business-financial-modeling", desc: "Quantitative modeling, spreadsheet forecasting, risk simulation, and decision-making under uncertainty from Wharton faculty." },
-                { id: 12, title: "Bloomberg Market Concepts (BMC)", provider: "Bloomberg for Education", focus: "Finance", hours: 10, weeks: 2, isFree: false, costLabel: "Free via Uni / Paid", cert: "Bloomberg Certificate", url: "https://portal.bloombergforeducation.com/", desc: "Self-paced e-learning covering Economic Indicators, Currencies, Fixed Income, and Equities using real terminal data." },
-                { id: 13, title: "Business Strategy Specialization", provider: "UVA Darden / Coursera", focus: "Strategy", hours: 36, weeks: 5, isFree: false, costLabel: "Paid / Aid", cert: "UVA Darden Cert", url: "https://www.coursera.org/specializations/business-strategy", desc: "Competitive positioning, industry structure analysis, blue ocean strategy, and sustainable advantage frameworks." },
-                { id: 14, title: "Competitive Strategy", provider: "LMU Munich / Coursera", focus: "Strategy", hours: 18, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "LMU Munich Cert", url: "https://www.coursera.org/learn/competitive-strategy", desc: "Game-theoretic tools for pricing wars, market entry deterrence, product differentiation, and strategic alliances." },
-                { id: 15, title: "Strategy Execution & Leadership", provider: "Harvard Business School Online", focus: "Strategy", hours: 35, weeks: 7, isFree: false, costLabel: "Paid ($1,850)", cert: "HBS Online Credential", url: "https://online.hbs.edu/", desc: "Case-method executive program on aligning organizational design, KPIs, and resource allocation with corporate strategy." },
-                { id: 16, title: "Entrepreneurship in Emerging Economies", provider: "HarvardX / edX", focus: "Strategy", hours: 24, weeks: 6, isFree: false, costLabel: "Paid / Audit Free", cert: "HarvardX Certificate", url: "https://www.edx.org/", desc: "Taught by Prof. Tarun Khanna, examining how entrepreneurs solve complex institutional voids in fast-growing markets." },
-                { id: 17, title: "Successful Negotiation: Essential Strategies", provider: "University of Michigan / Coursera", focus: "Strategy", hours: 16, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "U-Michigan Cert", url: "https://www.coursera.org/learn/negotiation-skills", desc: "Plan BATNA, create value in multi-party deals, and close commercial agreements with confidence." },
-                { id: 18, title: "Fundamentals of Digital Marketing", provider: "Google Digital Garage", focus: "Marketing", hours: 40, weeks: 5, isFree: true, costLabel: "Free", cert: "IAB & Google Cert", url: "https://skillshop.exceedlms.com/student/catalog", desc: "26-module accredited certification covering SEO, SEM, analytics, e-commerce, and international digital growth." },
-                { id: 19, title: "Inbound Marketing Certification", provider: "HubSpot Academy", focus: "Marketing", hours: 5, weeks: 1, isFree: true, costLabel: "Free", cert: "HubSpot Official Badge", url: "https://academy.hubspot.com/courses/inbound-marketing", desc: "Modern B2B and B2C growth funnel architecture, content strategy, lifecycle nurturing, and conversion optimization." },
-                { id: 20, title: "Digital Marketing & E-Commerce Certificate", provider: "Google / Coursera", focus: "Marketing", hours: 55, weeks: 8, isFree: false, costLabel: "Paid / Aid", cert: "Google Career Cert", url: "https://www.coursera.org/professional-certificates/google-digital-marketing-ecommerce", desc: "End-to-end customer acquisition, Google Ads, email automation, and attribution analytics for entry-level roles." },
-                { id: 21, title: "Viral Marketing & Contagious Content", provider: "Wharton Online / Coursera", focus: "Marketing", hours: 6, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "Wharton Certificate", url: "https://www.coursera.org/learn/wharton-contagious-viral-marketing", desc: "Prof. Jonah Berger's STEPPS framework explaining why certain products, ideas, and campaigns spread organically." },
-                { id: 22, title: "Brand Management: Aligning Business & Brand", provider: "London Business School / Coursera", focus: "Marketing", hours: 17, weeks: 5, isFree: false, costLabel: "Paid / Aid", cert: "LBS Certificate", url: "https://www.coursera.org/learn/brand", desc: "Connect brand equity directly to customer experience, employee behavior, and measurable financial performance." },
-                { id: 23, title: "Google Project Management Certificate", provider: "Google / Coursera", focus: "Operations", hours: 60, weeks: 8, isFree: false, costLabel: "Paid / Aid", cert: "Google Career Cert", url: "https://www.coursera.org/professional-certificates/google-project-management", desc: "Agile, Scrum, Waterfall, stakeholder communication, risk registers, and project charters for operations & PM tracks." },
-                { id: 24, title: "Supply Chain Management Specialization", provider: "Rutgers University / Coursera", focus: "Operations", hours: 38, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "Rutgers Certificate", url: "https://www.coursera.org/specializations/supply-chain-management", desc: "Logistics networks, procurement, inventory optimization, and demand forecasting for resilient global supply chains." },
-                { id: 25, title: "Lean Six Sigma White & Yellow Belt", provider: "Council for Six Sigma Certification", focus: "Operations", hours: 8, weeks: 2, isFree: true, costLabel: "Free", cert: "CSSC Official Cert", url: "https://www.sixsigmacouncil.org/", desc: "Process improvement methodology (DMAIC), waste elimination, and operational quality control fundamentals." },
-                { id: 26, title: "Google Data Analytics Professional Certificate", provider: "Google / Coursera", focus: "Data & Tech", hours: 60, weeks: 8, isFree: false, costLabel: "Paid / Aid", cert: "Google Career Cert", url: "https://www.coursera.org/professional-certificates/google-data-analytics", desc: "Data cleaning, SQL querying, Tableau dashboards, and R programming tailored for business and product analysts." },
-                { id: 27, title: "AI For Everyone", provider: "DeepLearning.AI / Coursera", focus: "Data & Tech", hours: 10, weeks: 4, isFree: false, costLabel: "Paid / Audit Free", cert: "DeepLearning.AI Cert", url: "https://www.coursera.org/learn/ai-for-everyone", desc: "Andrew Ng's non-technical guide for business leaders on scoping AI projects, building AI teams, and AI strategy." },
-                { id: 28, title: "SQL for Data Science", provider: "UC Davis / Coursera", focus: "Data & Tech", hours: 15, weeks: 4, isFree: false, costLabel: "Paid / Aid", cert: "UC Davis Certificate", url: "https://www.coursera.org/learn/sql-for-data-science", desc: "Write complex joins, aggregations, subqueries, and analytical queries used daily in consulting and tech interviews." },
-                { id: 29, title: "Excel Skills for Business Specialization", provider: "Macquarie University / Coursera", focus: "Data & Tech", hours: 48, weeks: 6, isFree: false, costLabel: "Paid / Aid", cert: "Macquarie Certificate", url: "https://www.coursera.org/specializations/excel", desc: "Master PivotTables, XLOOKUP, dynamic arrays, macros, and executive dashboards for commercial decision-making." },
-                { id: 30, title: "PwC Power BI in Data Analytics Simulation", provider: "PwC Switzerland / Forage", focus: "Data & Tech", hours: 6, weeks: 1, isFree: true, costLabel: "Free", cert: "PwC Digital Badge", url: "https://www.theforage.com/", desc: "Transform raw KPI datasets into executive-ready Power BI dashboards for call-center and customer retention cases." }
-            ];
+            const courses = [{"id": 1, "title": "Forward Program", "provider": "McKinsey & Company", "focus": "Consulting", "hours": 40, "weeks": 10, "isFree": true, "costLabel": "Free", "cert": "Yes (Verified Badge)", "url": "https://www.mckinsey.com/forward/overview", "desc": "Problem solving, structured communication, digital & leadership fundamentals for early-career professionals."}, {"id": 2, "title": "Introduction to Strategy Consulting", "provider": "BCG / Forage", "focus": "Consulting", "hours": 6, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Certificate of Completion)", "url": "https://www.theforage.com/simulations/bcg/intro-strategy-consulting-ubsq", "desc": "Virtual job simulation covering market research, data analysis, and strategic client recommendations."}, {"id": 3, "title": "Management Consulting Specialization", "provider": "Emory University / Coursera", "focus": "Consulting", "hours": 40, "weeks": 5, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/specializations/management-consulting", "desc": "Consulting frameworks, client scoping, issue trees, and executive storytelling taught by former MBB consultants."}, {"id": 4, "title": "Financial Markets", "provider": "Yale University / Coursera", "focus": "Finance", "hours": 33, "weeks": 7, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/financial-markets-global", "desc": "Overview of ideas, methods, and institutions that permit human society to manage risks and foster enterprise."}, {"id": 5, "title": "Financial Modeling & Valuation Analyst (FMVA) Prep", "provider": "Corporate Finance Institute (CFI)", "focus": "Finance", "hours": 50, "weeks": 8, "isFree": false, "costLabel": "Paid", "cert": "Yes (Certificate)", "url": "https://corporatefinanceinstitute.com/certifications/financial-modeling-valuation-analyst-fmva-program/", "desc": "Excel modeling, DCF valuation, comparable company analysis, and financial forecasting."}, {"id": 6, "title": "10,000 Women Online Education", "provider": "Goldman Sachs", "focus": "Strategy", "hours": 30, "weeks": 6, "isFree": true, "costLabel": "Free", "cert": "Yes (Certificate of Completion)", "url": "https://www.goldmansachs.com/community-transformation/10000-women/online-education", "desc": "Free 10-course online business & entrepreneurship program (via Coursera) covering leadership, finance, sales, marketing, operations, and business growth."}, {"id": 7, "title": "Introduction to Corporate Finance", "provider": "Wharton / Coursera", "focus": "Finance", "hours": 10, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/wharton-finance", "desc": "Time value of money, risk-return tradeoff, cost of capital, and capital budgeting."}, {"id": 8, "title": "Bloomberg Market Concepts (BMC)", "provider": "Bloomberg for Education", "focus": "Finance", "hours": 8, "weeks": 2, "isFree": false, "costLabel": "Paid (Free via many Univ.)", "cert": "Yes (Certificate of Completion)", "url": "https://portal.bloombergforeducation.com/courses", "desc": "Self-paced e-learning course providing a visual introduction to the financial markets."}, {"id": 9, "title": "Corporate Finance Essentials", "provider": "IESE Business School / Coursera", "focus": "Finance", "hours": 20, "weeks": 6, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/corporate-finance-essentials", "desc": "Key financial concepts including NPV, WACC, CAPM, and corporate valuation basics."}, {"id": 10, "title": "Business Strategy Specialization", "provider": "UVA Darden / Coursera", "focus": "Strategy", "hours": 35, "weeks": 5, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/specializations/business-strategy", "desc": "Strategic analysis, competitive advantage, industry dynamics, and corporate growth strategy."}, {"id": 11, "title": "Competitive Strategy", "provider": "LMU Munich / Coursera", "focus": "Strategy", "hours": 18, "weeks": 6, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/competitive-strategy", "desc": "Game theory, strategic interaction, pricing decisions, and market entry strategies."}, {"id": 12, "title": "Strategy Execution / Business Foundations", "provider": "HBS Online", "focus": "Strategy", "hours": 40, "weeks": 8, "isFree": false, "costLabel": "Paid", "cert": "Yes (Certificate)", "url": "https://online.hbs.edu/courses/strategy-execution/", "desc": "Real-world case studies on aligning strategy with execution and driving organizational change."}, {"id": 13, "title": "Leadership Principles / Exercising Leadership", "provider": "HarvardX / edX", "focus": "Strategy", "hours": 12, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit Free)", "cert": "Yes (Verified Certificate)", "url": "https://www.edx.org/learn/leadership/harvard-university-exercising-leadership-foundational-principles", "desc": "Adaptive leadership frameworks for mobilizing teams and managing complex organizational challenges."}, {"id": 14, "title": "Successful Negotiation: Essential Strategies", "provider": "University of Michigan / Coursera", "focus": "Strategy", "hours": 17, "weeks": 7, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/negotiation-skills", "desc": "Four essential steps to a successful negotiation: prepare, negotiate, close, and perform."}, {"id": 15, "title": "Fundamentals of Digital Marketing", "provider": "Google Digital Garage", "focus": "Marketing", "hours": 40, "weeks": 6, "isFree": true, "costLabel": "Free", "cert": "Yes (Google Certificate)", "url": "https://skillshop.exceedlms.com/student/collection/1830706?locale=en-GB&utm_source=google&utm_medium=institutions&utm_campaign=sou--direct__med--none-direct__cam--gwgsite__con--null__ter--null", "desc": "SEO, SEM, social media, content marketing, analytics, and e-commerce fundamentals."}, {"id": 16, "title": "Inbound Marketing Certification", "provider": "HubSpot Academy", "focus": "Marketing", "hours": 5, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Industry Certificate)", "url": "https://academy.hubspot.com/courses/inbound-marketing", "desc": "Content strategy, lead nurturing, conversion optimization, and buyer journey mapping."}, {"id": 17, "title": "Introduction to Marketing", "provider": "Wharton / Coursera", "focus": "Marketing", "hours": 10, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/wharton-marketing", "desc": "Branding, customer centricity, and go-to-market strategies from Wharton faculty."}, {"id": 18, "title": "Brand Management: Aligning Business, Brand and Behaviour", "provider": "London Business School / Coursera", "focus": "Marketing", "hours": 17, "weeks": 5, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/brand", "desc": "How to build, deliver, and manage a consistent brand experience across an organization."}, {"id": 19, "title": "Google Project Management Professional Certificate", "provider": "Google / Coursera", "focus": "Operations", "hours": 60, "weeks": 12, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Professional Certificate)", "url": "https://www.coursera.org/professional-certificates/google-project-management", "desc": "Agile, Scrum, stakeholder management, risk mitigation, and project execution."}, {"id": 20, "title": "Supply Chain Management Specialization", "provider": "Rutgers University / Coursera", "focus": "Operations", "hours": 40, "weeks": 8, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/specializations/supply-chain-management", "desc": "Logistics, operations, planning, sourcing, and end-to-end supply chain strategy."}, {"id": 21, "title": "Six Sigma Yellow Belt Specialization", "provider": "University System of Georgia / Coursera", "focus": "Operations", "hours": 25, "weeks": 6, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/specializations/six-sigma-yellow-belt", "desc": "Process improvement methodologies, DMAIC framework, and operational quality control."}, {"id": 22, "title": "Google Data Analytics Professional Certificate", "provider": "Google / Coursera", "focus": "Data & Tech", "hours": 60, "weeks": 12, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Professional Certificate)", "url": "https://www.coursera.org/professional-certificates/google-data-analytics", "desc": "Spreadsheets, SQL, R programming, Tableau visualization, and data-driven business decisions."}, {"id": 23, "title": "AI For Everyone", "provider": "DeepLearning.AI / Coursera", "focus": "Data & Tech", "hours": 6, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/ai-for-everyone", "desc": "Non-technical introduction to AI strategy, workflow integration, and business impact."}, {"id": 24, "title": "SQL for Data Science", "provider": "UC Davis / Coursera", "focus": "Data & Tech", "hours": 15, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/sql-for-data-science", "desc": "Querying relational databases, filtering, joins, and data preparation for business analytics."}, {"id": 25, "title": "Excel Skills for Business: Essentials", "provider": "Macquarie University / Coursera", "focus": "Data & Tech", "hours": 25, "weeks": 6, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/excel-essentials", "desc": "Formulas, functions, pivot tables, charts, and professional spreadsheet formatting."}, {"id": 26, "title": "Introduction to Business Analytics", "provider": "Wharton / Coursera", "focus": "Data & Tech", "hours": 10, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/wharton-business-analytics", "desc": "Descriptive, predictive, and prescriptive analytics applied to real business decisions."}, {"id": 27, "title": "Professional Networking for Career Growth", "provider": "HP LIFE (HP Foundation)", "focus": "Networking", "hours": 1, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Free Certificate of Completion)", "url": "https://www.life-global.org/course/427-professional-networking-for-career-growth", "desc": "Gain networking and relationship-building skills to unlock opportunities, grow your career, and make networking impactful."}, {"id": 28, "title": "Business Networking Strategies", "provider": "Alison", "focus": "Networking", "hours": 3, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (CPD-Accredited Certificate)", "url": "https://alison.com/course/business-networking-strategies", "desc": "Learn how to plan networking goals, build lasting professional connections, and foster collaborations for business growth."}, {"id": 29, "title": "Business Communications", "provider": "HP LIFE (HP Foundation)", "focus": "Strategy", "hours": 1, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Free Certificate of Completion)", "url": "https://www.life-global.org/course/9-business-communications-", "desc": "Learn why business communications are important and how to create a simple framework to improve workplace communication."}, {"id": 30, "title": "Effective Presentations", "provider": "HP LIFE (HP Foundation)", "focus": "Consulting", "hours": 1, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Free Certificate of Completion)", "url": "https://www.life-global.org/course/12-effective-presentations", "desc": "Learn how to develop and give effective presentations that express your message clearly and target a specific audience."}, {"id": 31, "title": "Social Media Marketing Certification", "provider": "HubSpot Academy", "focus": "Marketing", "hours": 5, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Industry Certificate)", "url": "https://academy.hubspot.com/courses/social-media", "desc": "Build a social media strategy, create engaging content, and measure ROI across major business social channels."}, {"id": 32, "title": "IBM SkillsBuild: Artificial Intelligence Fundamentals", "provider": "IBM SkillsBuild", "focus": "Data & Tech", "hours": 10, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Yes (Digital Credential / Credly)", "url": "https://skillsbuild.org/digital-credentials", "desc": "Foundational AI concepts, machine learning, NLP, computer vision, and ethics with industry-recognized digital badge via Credly."}, {"id": 33, "title": "IBM SkillsBuild: Enterprise Design Thinking Practitioner", "provider": "IBM SkillsBuild", "focus": "Consulting", "hours": 3, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Digital Credential / Credly)", "url": "https://skillsbuild.org/digital-credentials", "desc": "User-centered problem solving, ideation, prototyping, and design thinking frameworks used in consulting and product teams."}, {"id": 34, "title": "IBM SkillsBuild: Data Fundamentals", "provider": "IBM SkillsBuild", "focus": "Data & Tech", "hours": 7, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Yes (Digital Credential / Credly)", "url": "https://skillsbuild.org/digital-credentials", "desc": "Data classification, data analytics lifecycle, visualization, and practical database tools for business insights."}, {"id": 35, "title": "Santander Open Academy: Digital Marketing & Leadership Catalog", "provider": "Santander Open Academy", "focus": "Marketing", "hours": 8, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Yes (Certificate of Completion)", "url": "https://www.santanderopenacademy.com/de/sites/courses/skills.html", "desc": "Curated free courses in digital marketing, applied AI, e-commerce, SEO, social media, leadership, and communication."}, {"id": 36, "title": "Effective Business Writing", "provider": "Santander Open Academy", "focus": "Strategy", "hours": 8, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Yes (Certificate of Completion)", "url": "https://app.santanderopenacademy.com/es/course/effective-business-writing", "desc": "Improve clarity, tone, and structure in professional business writing; available in multiple languages."}, {"id": 37, "title": "Google Skillshop: Digital Garage (Communication & Storytelling)", "provider": "Google Skillshop", "focus": "Marketing", "hours": 4, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Badge / Award)", "url": "https://skillshop.exceedlms.com/student/catalog/list?category_ids=7879-google-digital-garage", "desc": "Modules on promoting your business, speaking with customers, storytelling, and visual design fundamentals."}, {"id": 38, "title": "DataCamp: AI Fundamentals Skill Track", "provider": "DataCamp", "focus": "Data & Tech", "hours": 10, "weeks": 3, "isFree": false, "costLabel": "Paid", "cert": "Yes (Statement of Accomplishment)", "url": "https://app.datacamp.com/learn/skill-tracks/ai-fundamentals", "desc": "Hands-on track covering generative AI, prompt engineering, machine learning basics, and AI ethics using Python/no-code."}, {"id": 39, "title": "DataCamp: Data Literacy Professional Skill Track", "provider": "DataCamp", "focus": "Data & Tech", "hours": 18, "weeks": 4, "isFree": false, "costLabel": "Paid", "cert": "Yes (Statement of Accomplishment)", "url": "https://app.datacamp.com/learn/skill-tracks/data-literacy-professional", "desc": "Develop data fluency, statistical reasoning, data storytelling, and analytics interpretation with R, SQL, and Python."}, {"id": 40, "title": "SAP Professional Fundamentals", "provider": "SAP / Coursera", "focus": "Operations", "hours": 12, "weeks": 3, "isFree": true, "costLabel": "Free", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/de-DE/learn/sap-professional-fundamentals?action=enroll", "desc": "Core SAP ecosystem knowledge, business process integration, ERP fundamentals, and professional consulting skills."}, {"id": 41, "title": "Essentials of Prompt Engineering", "provider": "AWS / Coursera", "focus": "Data & Tech", "hours": 2, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/essentials-of-prompt-engineering", "desc": "Core techniques for crafting effective prompts to guide generative AI models for business and productivity tasks."}, {"id": 42, "title": "Introduction to Generative AI: Art of the Possible", "provider": "AWS / Coursera", "focus": "Data & Tech", "hours": 1, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/aws-introduction-to-generative-ai-art-of-the-possible", "desc": "Business-oriented overview of generative AI capabilities, use cases, and organizational value."}, {"id": 43, "title": "Planning a Generative AI Project", "provider": "AWS / Coursera", "focus": "Data & Tech", "hours": 2, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/planning-a-generative-ai-project", "desc": "Scoping, risk evaluation, and implementation roadmap for generative AI initiatives in enterprises."}, {"id": 44, "title": "Fundamentals of Machine Learning and Artificial Intelligence", "provider": "AWS / Coursera", "focus": "Data & Tech", "hours": 3, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/fundamentals-of-machine-learning-and-artificial-intelligence", "desc": "Foundational concepts of ML algorithms, neural networks, and AI workflows on AWS."}, {"id": 45, "title": "Responsible Artificial Intelligence Practices", "provider": "AWS / Coursera", "focus": "Data & Tech", "hours": 2, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/responsible-artificial-intelligence-practices", "desc": "Fairness, explainability, privacy, and governance frameworks for deploying AI responsibly."}, {"id": 46, "title": "Fundamentals of Analytics on AWS", "provider": "AWS / Coursera", "focus": "Data & Tech", "hours": 4, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/aws-fundamentals-of-analytics-on-aws", "desc": "Data lakes, warehouses, ETL pipelines, and business intelligence architecture on AWS."}, {"id": 47, "title": "Enjoyable Econometrics", "provider": "Erasmus University / Coursera", "focus": "Data & Tech", "hours": 15, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/enjoyable-econometrics", "desc": "Practical introduction to regression analysis, causality, and statistical modeling for economics and business."}, {"id": 48, "title": "Learn to Program: The Fundamentals", "provider": "University of Toronto / Coursera", "focus": "Data & Tech", "hours": 25, "weeks": 7, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/learn-to-program", "desc": "Programming foundations using Python including variables, functions, loops, and data structures."}, {"id": 49, "title": "Introduction to Programming", "provider": "Coursera", "focus": "Data & Tech", "hours": 15, "weeks": 4, "isFree": false, "costLabel": "Paid (Audit / Aid)", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/intro-programming", "desc": "Beginner-friendly coding fundamentals, algorithmic thinking, and problem solving."}, {"id": 50, "title": "Free Business Management Courses Catalog", "provider": "eLearning College", "focus": "Operations", "hours": 10, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Optional (Paid Certificate)", "url": "https://www.elearningcollege.com/free-online-courses/business-management-courses", "desc": "Broad catalog of free self-paced courses covering management, HR, project planning, and administration."}, {"id": 51, "title": "Private Equity and Venture Capital", "provider": "Bocconi University / Coursera", "focus": "Finance", "hours": 15, "weeks": 5, "isFree": true, "costLabel": "Free", "cert": "No (Free without Certificate)", "url": "https://www.coursera.org/learn/private-equity", "desc": "Structure, valuation, deal sourcing, and value creation mechanisms in private equity and VC funds."}, {"id": 52, "title": "Effective Communication in the Workplace", "provider": "OpenLearn (The Open University)", "focus": "Strategy", "hours": 4, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Statement of Participation)", "url": "https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-overview?active-tab=description-tab", "desc": "Practical techniques for workplace communication, active listening, and resolving misunderstandings."}, {"id": 53, "title": "Leadership and Followership", "provider": "OpenLearn (The Open University)", "focus": "Strategy", "hours": 6, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Yes (Statement of Participation)", "url": "https://www.open.edu/openlearn/education-development/learning/leadership-and-followership/content-section-overview?active-tab=description-tab", "desc": "Explores leadership theories, team dynamics, and the critical role of followership in organizations."}, {"id": 54, "title": "Entrepreneurship: From Ideas to Reality", "provider": "OpenLearn (The Open University)", "focus": "Strategy", "hours": 10, "weeks": 3, "isFree": true, "costLabel": "Free", "cert": "Yes (Statement of Participation)", "url": "https://www.open.edu/openlearn/money-business/entrepreneurship-ideas-reality/content-section-overview?active-tab=description-tab", "desc": "Turning business ideas into viable ventures, opportunity evaluation, and early-stage planning."}, {"id": 55, "title": "Inbound Sales Certification", "provider": "HubSpot Academy", "focus": "Marketing", "hours": 3, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Industry Certificate)", "url": "https://academy.hubspot.com/courses/inbound-sales", "desc": "Free single course on the inbound sales methodology: identifying prospects, connecting, exploring needs, and advising buyers effectively."}, {"id": 56, "title": "Business Administration Certificate Catalog", "provider": "Saylor Academy", "focus": "Strategy", "hours": 40, "weeks": 8, "isFree": true, "costLabel": "Free", "cert": "Yes (Free Certificate)", "url": "https://learn.saylor.org/course/category/6/business+administration", "desc": "Free university-level courses in management, finance, marketing, accounting, and entrepreneurship."}, {"id": 57, "title": "Microsoft Office Tutorials (Excel, Word, PowerPoint)", "provider": "GCF LearnFree", "focus": "Operations", "hours": 15, "weeks": 3, "isFree": true, "costLabel": "Free", "cert": "No (Self-paced Tutorials)", "url": "https://www.learnfree.org/explore/microsoft-office-tutorials", "desc": "Comprehensive free tutorials covering Microsoft Excel formulas, Word formatting, and PowerPoint design."}, {"id": 58, "title": "Asana Academy: Project & Workflow Management Badges", "provider": "Asana Academy", "focus": "Operations", "hours": 3, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Digital Skill Badge)", "url": "https://academy.asana.com/page/all-courses", "desc": "Courses on Asana Foundations, campaign management, resource planning, and AI workflows with free skill badges."}, {"id": 59, "title": "Semrush Academy: SEO, Digital Marketing & AI Search", "provider": "Semrush Academy", "focus": "Marketing", "hours": 6, "weeks": 2, "isFree": true, "costLabel": "Free", "cert": "Yes (Free Certificate)", "url": "https://academy.semrush.com/page/all-learning", "desc": "Practitioner-led courses in SEO, keyword research, content marketing, competitor analysis, and AI search visibility."}, {"id": 60, "title": "PMI Kickoff: Free Project Management Intro", "provider": "Project Management Institute (PMI)", "focus": "Operations", "hours": 1, "weeks": 1, "isFree": true, "costLabel": "Free", "cert": "Yes (Digital Badge / Certificate)", "url": "https://www.pmi.org/kickoff", "desc": "Interactive 45-minute introductory course covering predictive (waterfall) and agile project management basics."}, {"id": 61, "title": "LinkedIn Learning: Business, Finance & Career Catalog", "provider": "LinkedIn Learning", "focus": "Strategy", "hours": 10, "weeks": 2, "isFree": false, "costLabel": "Paid (Free via Trial/Univ.)", "cert": "Yes (LinkedIn Certificate)", "url": "https://www.linkedin.com/learning/", "desc": "Extensive library of certified courses in business strategy, finance, leadership, data analytics, and interview prep."}, {"id": 62, "title": "Entrepreneur's Guide for Beginners", "provider": "Universidad de Barcelona / Coursera", "focus": "Strategy", "hours": 12, "weeks": 4, "isFree": false, "costLabel": "Paid", "cert": "Yes (Shareable Certificate)", "url": "https://www.coursera.org/learn/entrepreneur-guide-beginners", "desc": "Fundamentals of entrepreneurship, business planning, market validation, and launching a startup."}, {"id": 63, "title": "Course of Negotiation (Leadership & Soft Skills)", "provider": "Oxford Home Study Centre (OHSC)", "focus": "Strategy", "hours": 25, "weeks": 4, "isFree": true, "costLabel": "Free", "cert": "Optional (Paid Certificate)", "url": "https://www.oxfordhomestudy.com/courses/leadership-and-soft-skills/course-of-negotiation", "desc": "Self-paced introduction to negotiation techniques, persuasion, conflict resolution, and workplace influence."}, {"id": 64, "title": "Advanced Planning and Scheduling Professional Course", "provider": "Oxford Home Study Centre (OHSC)", "focus": "Operations", "hours": 25, "weeks": 4, "isFree": true, "costLabel": "Free", "cert": "Optional (Paid Certificate)", "url": "https://www.oxfordhomestudy.com/courses/online-management-courses/what-is-advanced-planning-and-scheduling", "desc": "Time management, project scheduling, resource allocation, and operational planning fundamentals."}];
+            const learningPaths = [{"id": "finance-free", "category": "Finance", "track": "Free", "totalHours": 64, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "10,000 Women Online Education", "provider": "Goldman Sachs", "cost": "Free", "hours": 30, "url": "https://www.goldmansachs.com/community-transformation/10000-women/online-education", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Private Equity and Venture Capital", "provider": "Bocconi University / Coursera", "cost": "Free", "hours": 15, "url": "https://www.coursera.org/learn/private-equity", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Simple Budget & Valuation Sheet", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Build a free Excel/Sheets template comparing revenue, costs, and break-even for a small business."}, {"step": 4, "type": "COURSE", "title": "SAP Professional Fundamentals", "provider": "SAP / Coursera", "cost": "Free", "hours": 12, "url": "https://www.coursera.org/de-DE/learn/sap-professional-fundamentals?action=enroll", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Fundamentals of Analytics on AWS", "provider": "AWS / Coursera", "cost": "Free", "hours": 4, "url": "https://www.coursera.org/learn/aws-fundamentals-of-analytics-on-aws", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Finance Alumni Coffee Chat", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Message 2 alumni in Finance or Controlling on LinkedIn and share one takeaway from your valuation exercise."}]}, {"id": "finance-paid", "category": "Finance", "track": "Paid / Mixed", "totalHours": 136, "courseCount": 5, "actionCount": 3, "steps": [{"step": 1, "type": "COURSE", "title": "Financial Markets", "provider": "Yale University / Coursera", "cost": "Paid (Audit / Aid)", "hours": 33, "url": "https://www.coursera.org/learn/financial-markets-global", "notes": ""}, {"step": 2, "type": "ACTION", "title": "Balance Sheet & Cash Flow Breakdown", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Pick one public company (e.g., Adidas or Apple) and summarize its income statement, balance sheet, and cash flow."}, {"step": 3, "type": "COURSE", "title": "Excel Skills for Business: Essentials", "provider": "Macquarie University / Coursera", "cost": "Paid (Audit / Aid)", "hours": 25, "url": "https://www.coursera.org/learn/excel-essentials", "notes": ""}, {"step": 4, "type": "COURSE", "title": "Introduction to Corporate Finance", "provider": "Wharton / Coursera", "cost": "Paid (Audit / Aid)", "hours": 10, "url": "https://www.coursera.org/learn/wharton-finance", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Financial Modeling & Valuation Analyst (FMVA) Prep", "provider": "Corporate Finance Institute (CFI)", "cost": "Paid", "hours": 50, "url": "https://corporatefinanceinstitute.com/certifications/financial-modeling-valuation-analyst-fmva-program/", "notes": ""}, {"step": 6, "type": "ACTION", "title": "Mini DCF Model Challenge", "provider": "Practical Challenge", "cost": "Free", "hours": 3, "url": "", "notes": "Build a simple 5-year DCF valuation model in Excel using your chosen company from Step 2."}, {"step": 7, "type": "COURSE", "title": "SAP Professional Fundamentals", "provider": "SAP / Coursera", "cost": "Free", "hours": 12, "url": "https://www.coursera.org/de-DE/learn/sap-professional-fundamentals?action=enroll", "notes": ""}, {"step": 8, "type": "NETWORKING", "title": "Finance Career Coffee Chat", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Connect with 2 professionals in Corporate Finance or IB to discuss daily tools (Excel, SAP, Power BI)."}]}, {"id": "consulting-free", "category": "Consulting", "track": "Free", "totalHours": 55, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Introduction to Strategy Consulting", "provider": "BCG / Forage", "cost": "Free", "hours": 6, "url": "https://www.theforage.com/simulations/bcg/intro-strategy-consulting-ubsq", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Effective Presentations", "provider": "HP LIFE (HP Foundation)", "cost": "Free", "hours": 1, "url": "https://www.life-global.org/course/12-effective-presentations", "notes": ""}, {"step": 3, "type": "ACTION", "title": "3-Slide Mini-Case Study", "provider": "Practical Challenge", "cost": "Free", "hours": 3, "url": "", "notes": "Analyze a real company challenge and present your recommendation in 3 clean slides."}, {"step": 4, "type": "COURSE", "title": "Forward Program", "provider": "McKinsey & Company", "cost": "Free", "hours": 40, "url": "https://www.mckinsey.com/forward/overview", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Effective Communication in the Workplace", "provider": "OpenLearn (The Open University)", "cost": "Free", "hours": 4, "url": "https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-overview?active-tab=description-tab", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Case-Buddy Mock Interview", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Pair up with a fellow student for a 30-minute mock consulting case interview."}]}, {"id": "consulting-paid", "category": "Consulting", "track": "Paid / Mixed", "totalHours": 102, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Introduction to Strategy Consulting", "provider": "BCG / Forage", "cost": "Free", "hours": 6, "url": "https://www.theforage.com/simulations/bcg/intro-strategy-consulting-ubsq", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Management Consulting Specialization", "provider": "Emory University / Coursera", "cost": "Paid (Audit / Aid)", "hours": 40, "url": "https://www.coursera.org/specializations/management-consulting", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Issue-Tree & Recommendation Deck", "provider": "Practical Challenge", "cost": "Free", "hours": 3, "url": "", "notes": "Build an issue tree and 5-slide executive summary solving a market-entry case."}, {"step": 4, "type": "COURSE", "title": "Business Strategy Specialization", "provider": "UVA Darden / Coursera", "cost": "Paid (Audit / Aid)", "hours": 35, "url": "https://www.coursera.org/specializations/business-strategy", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Successful Negotiation: Essential Strategies", "provider": "University of Michigan / Coursera", "cost": "Paid (Audit / Aid)", "hours": 17, "url": "https://www.coursera.org/learn/negotiation-skills", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Consultant Coffee Chat", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Reach out to 2 junior consultants or former interns to ask how they prepped for case interviews."}]}, {"id": "marketing-free", "category": "Marketing", "track": "Free", "totalHours": 61, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Fundamentals of Digital Marketing", "provider": "Google Digital Garage", "cost": "Free", "hours": 40, "url": "https://skillshop.exceedlms.com/student/collection/1830706?locale=en-GB&utm_source=google&utm_medium=institutions&utm_campaign=sou--direct__med--none-direct__cam--gwgsite__con--null__ter--null", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Inbound Marketing Certification", "provider": "HubSpot Academy", "cost": "Free", "hours": 5, "url": "https://academy.hubspot.com/courses/inbound-marketing", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Campaign Concept Challenge", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Draft a 1-page Go-to-Market plan plus 3 sample LinkedIn posts for a local startup."}, {"step": 4, "type": "COURSE", "title": "Social Media Marketing Certification", "provider": "HubSpot Academy", "cost": "Free", "hours": 5, "url": "https://academy.hubspot.com/courses/social-media", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Effective Business Writing", "provider": "Santander Open Academy", "cost": "Free", "hours": 8, "url": "https://app.santanderopenacademy.com/es/course/effective-business-writing", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Learning Reflection Post", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Publish a short LinkedIn post summarizing your 3 biggest digital marketing takeaways."}]}, {"id": "marketing-paid", "category": "Marketing", "track": "Paid / Mixed", "totalHours": 75, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Introduction to Marketing", "provider": "Wharton / Coursera", "cost": "Paid (Audit / Aid)", "hours": 10, "url": "https://www.coursera.org/learn/wharton-marketing", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Inbound Marketing Certification", "provider": "HubSpot Academy", "cost": "Free", "hours": 5, "url": "https://academy.hubspot.com/courses/inbound-marketing", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Buyer Persona & Positioning Brief", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Create a target customer persona and clear value proposition for a brand you admire."}, {"step": 4, "type": "COURSE", "title": "Brand Management: Aligning Business, Brand and Behaviour", "provider": "London Business School / Coursera", "cost": "Paid (Audit / Aid)", "hours": 17, "url": "https://www.coursera.org/learn/brand", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Fundamentals of Digital Marketing", "provider": "Google Digital Garage", "cost": "Free", "hours": 40, "url": "https://skillshop.exceedlms.com/student/collection/1830706?locale=en-GB&utm_source=google&utm_medium=institutions&utm_campaign=sou--direct__med--none-direct__cam--gwgsite__con--null__ter--null", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Marketing Portfolio Feedback", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Ask a marketing professional or professor for quick feedback on your positioning brief."}]}, {"id": "sales-free", "category": "Sales", "track": "Free", "totalHours": 35, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Inbound Sales Certification", "provider": "HubSpot Academy", "cost": "Free", "hours": 3, "url": "https://academy.hubspot.com/courses/inbound-sales", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Business Communications", "provider": "HP LIFE (HP Foundation)", "cost": "Free", "hours": 1, "url": "https://www.life-global.org/course/9-business-communications-", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Cold-Outreach Roleplay", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Write 2 concise B2B outreach messages (LinkedIn & email) and refine them with a peer."}, {"step": 4, "type": "COURSE", "title": "Course of Negotiation (Leadership & Soft Skills)", "provider": "Oxford Home Study Centre (OHSC)", "cost": "Free", "hours": 25, "url": "https://www.oxfordhomestudy.com/courses/leadership-and-soft-skills/course-of-negotiation", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Business Networking Strategies", "provider": "Alison", "cost": "Free", "hours": 3, "url": "https://alison.com/course/business-networking-strategies", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "SDR Informational Interview", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Speak with 1–2 SDRs or Account Executives about how they build their daily pipeline."}]}, {"id": "sales-paid", "category": "Sales", "track": "Paid / Mixed", "totalHours": 45, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Inbound Sales Certification", "provider": "HubSpot Academy", "cost": "Free", "hours": 3, "url": "https://academy.hubspot.com/courses/inbound-sales", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Successful Negotiation: Essential Strategies", "provider": "University of Michigan / Coursera", "cost": "Paid (Audit / Aid)", "hours": 17, "url": "https://www.coursera.org/learn/negotiation-skills", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Discovery Call Script", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Draft a 10-minute B2B discovery call script with 5 open-ended qualification questions."}, {"step": 4, "type": "COURSE", "title": "Leadership Principles / Exercising Leadership", "provider": "HarvardX / edX", "cost": "Paid (Audit Free)", "hours": 12, "url": "https://www.edx.org/learn/leadership/harvard-university-exercising-leadership-foundational-principles", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Introduction to Marketing", "provider": "Wharton / Coursera", "cost": "Paid (Audit / Aid)", "hours": 10, "url": "https://www.coursera.org/learn/wharton-marketing", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Mock Sales Pitch", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Run a 15-minute mock discovery & pitch call with a classmate for objection-handling feedback."}]}, {"id": "networking-free", "category": "Networking", "track": "Free", "totalHours": 12, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Professional Networking for Career Growth", "provider": "HP LIFE (HP Foundation)", "cost": "Free", "hours": 1, "url": "https://www.life-global.org/course/427-professional-networking-for-career-growth", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Business Networking Strategies", "provider": "Alison", "cost": "Free", "hours": 3, "url": "https://alison.com/course/business-networking-strategies", "notes": ""}, {"step": 3, "type": "ACTION", "title": "60-Second Elevator Pitch", "provider": "Practical Challenge", "cost": "Free", "hours": 1, "url": "", "notes": "Script and record a 60-second intro highlighting your skills and career target."}, {"step": 4, "type": "COURSE", "title": "Business Communications", "provider": "HP LIFE (HP Foundation)", "cost": "Free", "hours": 1, "url": "https://www.life-global.org/course/9-business-communications-", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Effective Communication in the Workplace", "provider": "OpenLearn (The Open University)", "cost": "Free", "hours": 4, "url": "https://www.open.edu/openlearn/money-business/effective-communication-the-workplace/content-section-overview?active-tab=description-tab", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "2-Coffee-Chat Sprint", "provider": "Real-World Step", "cost": "Free", "hours": 2, "url": "", "notes": "Send 5 personalized LinkedIn notes to alumni and complete at least 2 short coffee chats."}]}, {"id": "networking-paid", "category": "Networking", "track": "Paid / Mixed", "totalHours": 40, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Professional Networking for Career Growth", "provider": "HP LIFE (HP Foundation)", "cost": "Free", "hours": 1, "url": "https://www.life-global.org/course/427-professional-networking-for-career-growth", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Leadership Principles / Exercising Leadership", "provider": "HarvardX / edX", "cost": "Paid (Audit Free)", "hours": 12, "url": "https://www.edx.org/learn/leadership/harvard-university-exercising-leadership-foundational-principles", "notes": ""}, {"step": 3, "type": "ACTION", "title": "LinkedIn & CV Overhaul", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Update your LinkedIn headline, About section, and Licenses & Certifications."}, {"step": 4, "type": "COURSE", "title": "Successful Negotiation: Essential Strategies", "provider": "University of Michigan / Coursera", "cost": "Paid (Audit / Aid)", "hours": 17, "url": "https://www.coursera.org/learn/negotiation-skills", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Leadership and Followership", "provider": "OpenLearn (The Open University)", "cost": "Free", "hours": 6, "url": "https://www.open.edu/openlearn/education-development/learning/leadership-and-followership/content-section-overview?active-tab=description-tab", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Live Meetup / Industry Event", "provider": "Real-World Step", "cost": "Free", "hours": 2, "url": "", "notes": "Attend one webinar, university networking night, or meetup and connect with 3 new contacts."}]}, {"id": "data-analysis-free", "category": "Data Analysis", "track": "Free", "totalHours": 15, "courseCount": 5, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Fundamentals of Analytics on AWS", "provider": "AWS / Coursera", "cost": "Free", "hours": 4, "url": "https://www.coursera.org/learn/aws-fundamentals-of-analytics-on-aws", "notes": ""}, {"step": 2, "type": "COURSE", "title": "Introduction to Generative AI: Art of the Possible", "provider": "AWS / Coursera", "cost": "Free", "hours": 1, "url": "https://www.coursera.org/learn/aws-introduction-to-generative-ai-art-of-the-possible", "notes": ""}, {"step": 3, "type": "COURSE", "title": "Essentials of Prompt Engineering", "provider": "AWS / Coursera", "cost": "Free", "hours": 2, "url": "https://www.coursera.org/learn/essentials-of-prompt-engineering", "notes": ""}, {"step": 4, "type": "ACTION", "title": "AI-Assisted Dataset Analysis", "provider": "Practical Challenge", "cost": "Free", "hours": 2, "url": "", "notes": "Download a small public CSV (e.g., Kaggle) and extract 3 business insights using Sheets/Excel + AI."}, {"step": 5, "type": "COURSE", "title": "Fundamentals of Machine Learning and Artificial Intelligence", "provider": "AWS / Coursera", "cost": "Free", "hours": 3, "url": "https://www.coursera.org/learn/fundamentals-of-machine-learning-and-artificial-intelligence", "notes": ""}, {"step": 6, "type": "COURSE", "title": "Responsible Artificial Intelligence Practices", "provider": "AWS / Coursera", "cost": "Free", "hours": 2, "url": "https://www.coursera.org/learn/responsible-artificial-intelligence-practices", "notes": ""}, {"step": 7, "type": "NETWORKING", "title": "Data Analyst Job-Ad Check", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Compare 3 entry-level Data Analyst postings against your skills and pick one tool to learn next."}]}, {"id": "data-analysis-paid", "category": "Data Analysis", "track": "Paid / Mixed", "totalHours": 114, "courseCount": 4, "actionCount": 2, "steps": [{"step": 1, "type": "COURSE", "title": "Excel Skills for Business: Essentials", "provider": "Macquarie University / Coursera", "cost": "Paid (Audit / Aid)", "hours": 25, "url": "https://www.coursera.org/learn/excel-essentials", "notes": ""}, {"step": 2, "type": "COURSE", "title": "SQL for Data Science", "provider": "UC Davis / Coursera", "cost": "Paid (Audit / Aid)", "hours": 15, "url": "https://www.coursera.org/learn/sql-for-data-science", "notes": ""}, {"step": 3, "type": "ACTION", "title": "Mini KPI Dashboard Challenge", "provider": "Practical Challenge", "cost": "Free", "hours": 3, "url": "", "notes": "Build a 1-page KPI dashboard in Excel, Power BI, or Tableau using a public dataset."}, {"step": 4, "type": "COURSE", "title": "Introduction to Business Analytics", "provider": "Wharton / Coursera", "cost": "Paid (Audit / Aid)", "hours": 10, "url": "https://www.coursera.org/learn/wharton-business-analytics", "notes": ""}, {"step": 5, "type": "COURSE", "title": "Google Data Analytics Professional Certificate", "provider": "Google / Coursera", "cost": "Paid (Audit / Aid)", "hours": 60, "url": "https://www.coursera.org/professional-certificates/google-data-analytics", "notes": ""}, {"step": 6, "type": "NETWORKING", "title": "Portfolio Review Chat", "provider": "Real-World Step", "cost": "Free", "hours": 1, "url": "", "notes": "Share a screenshot of your dashboard on LinkedIn or with a mentor for storytelling feedback."}]}];
 
-            // 3. Interactive Phone Carousel Tracks
-            const phoneSlides = [
-                {
-                    indexLabel: "01 / CONSULTING TRACK",
-                    title: "Consulting & MBB Prep",
-                    focusFilter: "Consulting",
-                    buttonLabel: "Filter All Consulting Courses",
-                    courseIds: [1, 3, 4]
-                },
-                {
-                    indexLabel: "02 / INVESTMENT BANKING",
-                    title: "Finance & Valuation",
-                    focusFilter: "Finance",
-                    buttonLabel: "Filter All Finance Courses",
-                    courseIds: [6, 9, 8]
-                },
-                {
-                    indexLabel: "03 / DATA ANALYTICS & AI",
-                    title: "Data, SQL & AI Strategy",
-                    focusFilter: "Data & Tech",
-                    buttonLabel: "Filter All Data & Tech Courses",
-                    courseIds: [26, 27, 30]
+            // LocalStorage progress persistence: { [pathId]: [stepNum1, stepNum2, ...] }
+            const STORAGE_KEY = "bizcert_lp_progress_v1";
+            function loadProgress() {
+                try {
+                    return JSON.parse(localStorage.getItem(STORAGE_KEY) || "{}");
+                } catch (e) {
+                    return {};
                 }
+            }
+            function saveProgress(prog) {
+                try {
+                    localStorage.setItem(STORAGE_KEY, JSON.stringify(prog));
+                } catch (e) {}
+            }
+            let progress = loadProgress();
+            let lpOverviewFilter = "all";
+            let openLpId = null;
+
+            function getCompletedSteps(pathId) {
+                return new Set(progress[pathId] || []);
+            }
+            function toggleStep(pathId, stepNum) {
+                const set = getCompletedSteps(pathId);
+                if (set.has(stepNum)) set.delete(stepNum);
+                else set.add(stepNum);
+                progress[pathId] = Array.from(set);
+                saveProgress(progress);
+                renderLpDetail();
+            }
+            function resetPathProgress(pathId) {
+                delete progress[pathId];
+                saveProgress(progress);
+                renderLpDetail();
+            }
+
+            function renderLpOverview() {
+                const header = document.getElementById("lpOverviewHeader");
+                const grid = document.getElementById("lpListGrid");
+                const detail = document.getElementById("lpDetailView");
+
+                header.classList.remove("hidden");
+                grid.classList.remove("hidden");
+                detail.classList.add("hidden");
+
+                document.querySelectorAll(".lp-overview-filter").forEach(btn => {
+                    const active = btn.dataset.lpfilter === lpOverviewFilter;
+                    btn.className = active
+                        ? "lp-overview-filter px-3.5 py-2 text-xs font-display font-bold rounded-lg bg-royal text-white shadow-xs transition-all cursor-pointer"
+                        : "lp-overview-filter px-3.5 py-2 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer";
+                });
+
+                const filtered = learningPaths.filter(lp => lpOverviewFilter === "all" || lp.track === lpOverviewFilter);
+                grid.innerHTML = filtered.map(lp => {
+                    const meta = categoryMeta[lp.category] || categoryMeta["Consulting"];
+                    const completed = getCompletedSteps(lp.id).size;
+                    const total = lp.steps.length;
+                    const pct = total > 0 ? Math.round((completed / total) * 100) : 0;
+                    const isFree = lp.track === "Free";
+
+                    return `
+                        <button type="button" data-openlp="${lp.id}" class="lp-open-card text-left w-full course-card-wrap cursor-pointer group" style="--accent-color: ${meta.accent};">
+                            <div class="course-card-hatch"></div>
+                            <div class="course-card-box !p-5">
+                                <div>
+                                    <div class="flex items-start justify-between gap-3 mb-3.5">
+                                        <div class="squircle-badge shadow-sm" style="background: ${meta.iconBg};">${meta.svg}</div>
+                                        <span class="px-2.5 py-1 rounded-full text-[11px] font-display font-bold ${isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-royal/10 text-royal'}">
+                                            ${isFree ? '100% Free' : 'Paid / Mixed'}
+                                        </span>
+                                    </div>
+                                    <h3 class="font-display font-extrabold text-lg text-ink leading-snug group-hover:text-royal transition-colors">${lp.category} Path</h3>
+                                    <p class="text-xs text-slatecopy mt-1">
+                                        ${total} Steps (${lp.courseCount} Courses, ${lp.actionCount} Tasks) &bull; ~${lp.totalHours}h
+                                    </p>
+
+                                    <!-- Mini Progress Bar -->
+                                    <div class="mt-4">
+                                        <div class="flex items-center justify-between text-[11px] font-display font-bold mb-1">
+                                            <span class="${pct === 100 ? 'text-emerald-600' : 'text-slatecopy'}">${completed} / ${total} completed</span>
+                                            <span style="color: ${meta.accent};">${pct}%</span>
+                                        </div>
+                                        <div class="w-full h-2 rounded-full bg-slate-100 overflow-hidden">
+                                            <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${pct === 100 ? '#10B981' : meta.accent};"></div>
+                                        </div>
+                                    </div>
+                                </div>
+
+                                <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-display font-extrabold" style="color: ${meta.accent};">
+                                    <span>${completed > 0 && completed < total ? 'Continue Roadmap' : (pct === 100 ? 'Review Completed Path' : 'Open Roadmap')}</span>
+                                    <span class="group-hover:translate-x-1 transition-transform">&rarr;</span>
+                                </div>
+                            </div>
+                        </button>
+                    `;
+                }).join("");
+
+                document.querySelectorAll(".lp-open-card").forEach(btn => {
+                    btn.addEventListener("click", () => {
+                        openLpId = btn.dataset.openlp;
+                        renderLpDetail();
+                        document.getElementById("learning-paths").scrollIntoView({ behavior: "smooth" });
+                    });
+                });
+            }
+
+            function renderLpDetail() {
+                const lp = learningPaths.find(p => p.id === openLpId);
+                if (!lp) { renderLpOverview(); return; }
+
+                const header = document.getElementById("lpOverviewHeader");
+                const grid = document.getElementById("lpListGrid");
+                const detail = document.getElementById("lpDetailView");
+
+                header.classList.add("hidden");
+                grid.classList.add("hidden");
+                detail.classList.remove("hidden");
+
+                const meta = categoryMeta[lp.category] || categoryMeta["Consulting"];
+                const completedSet = getCompletedSteps(lp.id);
+                const completedCount = completedSet.size;
+                const totalSteps = lp.steps.length;
+                const pct = totalSteps > 0 ? Math.round((completedCount / totalSteps) * 100) : 0;
+                const isFree = lp.track === "Free";
+
+                const stepsHtml = lp.steps.map(s => {
+                    const isDone = completedSet.has(s.step);
+                    let badgeClass = "bg-royal/10 text-royal";
+                    let nodeColor = meta.accent;
+                    if (s.type === "ACTION") {
+                        badgeClass = "bg-amber-100 text-amber-800";
+                        nodeColor = "#F59E0B";
+                    } else if (s.type === "NETWORKING") {
+                        badgeClass = "bg-emerald-100 text-emerald-800";
+                        nodeColor = "#10B981";
+                    }
+                    const isFreeStep = s.cost.toLowerCase() === "free";
+                    const displayNodeBg = isDone ? "#10B981" : "#FFFFFF";
+                    const displayNodeBorder = isDone ? "#10B981" : nodeColor;
+
+                    return `
+                        <div class="relative flex items-start gap-4 sm:gap-6">
+                            <!-- Roadmap Node (Step Circle / Checkmark) -->
+                            <button type="button" data-toggle-step="${s.step}" title="Mark step as done" aria-label="Mark step ${s.step} as completed" class="relative z-10 w-12 h-12 sm:w-14 sm:h-14 rounded-full border-[3px] flex items-center justify-center shrink-0 shadow-sm transition-all cursor-pointer hover:scale-105" style="background: ${displayNodeBg}; border-color: ${displayNodeBorder}; color: ${isDone ? '#FFFFFF' : nodeColor};">
+                                ${isDone
+                                    ? `<svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="3" viewBox="0 0 24 24"><polyline points="20 6 9 17 4 12"/></svg>`
+                                    : `<span class="font-display font-extrabold text-sm sm:text-base">${s.step}</span>`
+                                }
+                            </button>
+
+                            <!-- Step Content Card (Soft-Architectural Style) -->
+                            <div class="flex-1 min-w-0 course-card-wrap" style="--accent-color: ${isDone ? '#10B981' : nodeColor};">
+                                <div class="course-card-hatch" style="${isDone ? 'opacity: 0.45;' : ''}"></div>
+                                <div class="course-card-box !p-4 sm:!p-5 ${isDone ? '!bg-emerald-50/40' : ''}">
+                                    <div class="flex flex-col sm:flex-row sm:items-start justify-between gap-3">
+                                        <div class="min-w-0 flex-1">
+                                            <div class="flex flex-wrap items-center gap-2 mb-2">
+                                                <span class="px-2.5 py-0.5 rounded-full text-[10px] font-display font-extrabold uppercase tracking-wider ${badgeClass}">${s.type}</span>
+                                                <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold ${isFreeStep ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slatecopy'}">${s.cost}</span>
+                                                <span class="text-[11px] text-slatecopy font-medium">${s.hours}h</span>
+                                                ${isDone ? `<span class="px-2 py-0.5 rounded-full text-[10px] font-display font-extrabold bg-emerald-100 text-emerald-700">✓ Completed</span>` : ''}
+                                            </div>
+                                            <h4 class="font-display font-extrabold text-base sm:text-lg text-ink leading-snug ${isDone ? 'line-through decoration-emerald-500/60 opacity-75' : ''}">${s.title}</h4>
+                                            <p class="text-xs text-slatecopy mt-0.5">${s.provider}</p>
+                                            ${s.notes ? `<p class="text-xs sm:text-sm text-ink/80 mt-2.5 leading-relaxed bg-canvas/80 p-3 rounded-xl border border-slate-100">${s.notes}</p>` : ''}
+                                        </div>
+
+                                        <!-- Right Controls: Checkbox + Direct Link Button -->
+                                        <div class="flex sm:flex-col items-center sm:items-end justify-between sm:justify-start gap-2.5 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-slate-100">
+                                            <label class="inline-flex items-center gap-2 cursor-pointer select-none px-3 py-1.5 rounded-lg border transition-colors ${isDone ? 'bg-emerald-50 border-emerald-200 text-emerald-700' : 'bg-canvas border-slate-200 text-ink hover:border-royal'}">
+                                                <input type="checkbox" data-check-step="${s.step}" class="w-4 h-4 accent-emerald-600 cursor-pointer" ${isDone ? 'checked' : ''}>
+                                                <span class="text-xs font-display font-bold">${isDone ? 'Done' : 'Mark done'}</span>
+                                            </label>
+
+                                            ${s.url ? `
+                                                <a href="${s.url}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-full text-xs font-display font-extrabold text-white shadow-sm hover:opacity-95 transition-all" style="background: ${isDone ? '#10B981' : nodeColor};">
+                                                    <span>Open Course</span>
+                                                    <span>&rarr;</span>
+                                                </a>
+                                            ` : `
+                                                <span class="text-[11px] font-display font-bold text-slatecopy">Self-paced Task</span>
+                                            `}
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    `;
+                }).join("");
+
+                detail.innerHTML = `
+                    <!-- Back Bar -->
+                    <div class="mb-5 flex flex-wrap items-center justify-between gap-3">
+                        <button id="lpBackBtn" type="button" class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-white hover:bg-slate-50 border border-slate-200 text-xs font-display font-bold text-ink shadow-2xs transition-colors cursor-pointer">
+                            <span>&larr;</span>
+                            <span>Back to All 12 Learning Paths</span>
+                        </button>
+
+                        ${completedCount > 0 ? `
+                            <button id="lpResetProgressBtn" type="button" class="text-xs font-display font-bold text-slatecopy hover:text-royal cursor-pointer">
+                                Reset progress for this path
+                            </button>
+                        ` : ''}
+                    </div>
+
+                    <!-- Path Header & Progress Summary Card -->
+                    <div class="bg-white rounded-3xl border border-slate-200/80 shadow-sm p-5 sm:p-7 mb-8">
+                        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+                            <div class="flex items-center gap-4">
+                                <div class="w-14 h-14 rounded-2xl flex items-center justify-center shrink-0 shadow-md" style="background: ${meta.iconBg};">${meta.svg}</div>
+                                <div>
+                                    <div class="flex flex-wrap items-center gap-2 mb-1">
+                                        <span class="px-2.5 py-0.5 rounded-full text-[11px] font-display font-bold ${isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-royal/10 text-royal'}">
+                                            ${isFree ? '100% Free Track' : 'Paid / Mixed Track'}
+                                        </span>
+                                        <span class="text-xs text-slatecopy font-medium">${totalSteps} Steps &bull; ~${lp.totalHours} total hours</span>
+                                    </div>
+                                    <h2 class="font-display font-extrabold text-2xl sm:text-3xl text-ink">${lp.category} Learning Path</h2>
+                                </div>
+                            </div>
+
+                            <div class="md:text-right shrink-0">
+                                <div class="text-2xl font-display font-extrabold" style="color: ${pct === 100 ? '#10B981' : meta.accent};">${pct}%</div>
+                                <div class="text-xs text-slatecopy font-medium">${completedCount} of ${totalSteps} steps completed</div>
+                            </div>
+                        </div>
+
+                        <!-- Progress Bar -->
+                        <div class="mt-5 w-full h-3 rounded-full bg-slate-100 overflow-hidden">
+                            <div class="h-full rounded-full transition-all duration-300" style="width: ${pct}%; background: ${pct === 100 ? '#10B981' : meta.accent};"></div>
+                        </div>
+                        ${pct === 100 ? `
+                            <div class="mt-4 p-3 rounded-xl bg-emerald-50 border border-emerald-200 text-xs font-display font-bold text-emerald-800 flex items-center gap-2">
+                                <span>🎉</span>
+                                <span>Congratulations! You have completed every course, action challenge, and networking step in the ${lp.category} Path.</span>
+                            </div>
+                        ` : ''}
+                    </div>
+
+                    <!-- Visual Vertical Roadmap Timeline -->
+                    <div class="relative space-y-6" style="--path-accent: ${meta.accent};">
+                        <div class="roadmap-line"></div>
+                        ${stepsHtml}
+                    </div>
+                `;
+
+                document.getElementById("lpBackBtn").addEventListener("click", () => {
+                    openLpId = null;
+                    renderLpOverview();
+                });
+                const resetBtn = document.getElementById("lpResetProgressBtn");
+                if (resetBtn) {
+                    resetBtn.addEventListener("click", () => resetPathProgress(lp.id));
+                }
+                detail.querySelectorAll("[data-toggle-step]").forEach(el => {
+                    el.addEventListener("click", () => toggleStep(lp.id, Number(el.dataset.toggleStep)));
+                });
+                detail.querySelectorAll("[data-check-step]").forEach(el => {
+                    el.addEventListener("change", () => toggleStep(lp.id, Number(el.dataset.checkStep)));
+                });
+            }
+
+            document.querySelectorAll(".lp-overview-filter").forEach(btn => {
+                btn.addEventListener("click", () => {
+                    lpOverviewFilter = btn.dataset.lpfilter;
+                    renderLpOverview();
+                });
+            });
+
+            const phoneSlides = [
+                { indexLabel: "01 / CONSULTING TRACK", title: "Consulting & MBB Prep", focusFilter: "Consulting", buttonLabel: "Filter All Consulting Courses", courseIds: [1, 2, 3] },
+                { indexLabel: "02 / INVESTMENT BANKING", title: "Finance & Valuation", focusFilter: "Finance", buttonLabel: "Filter All Finance Courses", courseIds: [4, 7, 5] },
+                { indexLabel: "03 / DATA ANALYTICS & AI", title: "Data, SQL & AI Strategy", focusFilter: "Data & Tech", buttonLabel: "Filter All Data & Tech Courses", courseIds: [22, 23, 24] }
             ];
 
-            let courses = [...initialCourses];
             let currentSlide = 0;
             let viewMode = "cards";
-            const state = {
-                search: "",
-                cost: "all",
-                focus: "all",
-                maxHours: "all"
-            };
+            const state = { search: "", cost: "all", focus: "all", maxHours: "all" };
 
-            // Render Interactive Phone Slide
             function renderPhoneSlide() {
                 const slide = phoneSlides[currentSlide];
                 document.getElementById("phoneTrackIndex").textContent = slide.indexLabel;
@@ -619,34 +753,25 @@
                     const meta = categoryMeta[c.focus] || categoryMeta["Consulting"];
                     return `
                         <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="flex items-center gap-3 p-2.5 rounded-2xl bg-canvas hover:bg-royal/5 border border-slate-100 transition-all group">
-                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style="background: ${meta.iconBg};">
-                                ${meta.svg}
-                            </div>
+                            <div class="w-10 h-10 rounded-xl flex items-center justify-center shrink-0 shadow-xs" style="background: ${meta.iconBg};">${meta.svg}</div>
                             <div class="min-w-0 flex-1">
                                 <div class="font-display font-bold text-xs text-ink truncate group-hover:text-royal transition-colors">${c.title}</div>
                                 <div class="flex items-center gap-1.5 text-[11px] text-slatecopy mt-0.5">
-                                    <span>${c.focus}</span>
-                                    <span>&bull;</span>
-                                    <span>${c.hours}h</span>
+                                    <span>${c.focus}</span><span>&bull;</span><span>${c.hours}h</span>
                                 </div>
                             </div>
-                            <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold shrink-0 ${c.isFree ? 'bg-emerald-100 text-emerald-700' : 'bg-royal/10 text-royal'}">
-                                ${c.isFree ? 'Free' : 'Aid'}
-                            </span>
+                            <span class="px-2 py-0.5 rounded-full text-[10px] font-display font-bold shrink-0 ${c.isFree ? 'bg-emerald-100 text-emerald-700' : 'bg-royal/10 text-royal'}">${c.isFree ? 'Free' : 'Aid'}</span>
                         </a>
                     `;
                 }).join("");
 
                 document.querySelectorAll(".phone-dot").forEach((dot, idx) => {
-                    if (idx === currentSlide) {
-                        dot.className = "phone-dot w-2.5 h-2.5 rounded-full bg-aqua scale-125 transition-all cursor-pointer";
-                    } else {
-                        dot.className = "phone-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer";
-                    }
+                    dot.className = idx === currentSlide
+                        ? "phone-dot w-2.5 h-2.5 rounded-full bg-aqua scale-125 transition-all cursor-pointer"
+                        : "phone-dot w-2.5 h-2.5 rounded-full bg-white/40 hover:bg-white/70 transition-all cursor-pointer";
                 });
             }
 
-            // Render Main Directory (Option B Cards + Compact List)
             function renderDirectory() {
                 const q = state.search.trim().toLowerCase();
                 const filtered = courses.filter(c => {
@@ -663,7 +788,6 @@
                     return matchesSearch && matchesCost && matchesFocus && matchesHours;
                 });
 
-                document.getElementById("heroCourseCountBadge").textContent = `${courses.length} Verified Business Credentials`;
                 document.getElementById("resultsCount").innerHTML = `Showing <strong class="font-display font-bold text-ink">${filtered.length}</strong> of ${courses.length} certified courses`;
                 document.getElementById("clearSearchBtn").classList.toggle("hidden", q === "");
 
@@ -693,36 +817,17 @@
                                 <div class="course-card-hatch"></div>
                                 <div class="course-card-box">
                                     <div>
-                                        <!-- Top Row: Squircle Category Icon + Tuition Badge & '+' Accent -->
                                         <div class="flex items-start justify-between gap-3 mb-4">
-                                            <div class="squircle-badge shadow-sm" style="background: ${meta.iconBg};">
-                                                ${meta.svg}
-                                            </div>
+                                            <div class="squircle-badge shadow-sm" style="background: ${meta.iconBg};">${meta.svg}</div>
                                             <div class="flex items-center gap-2">
-                                                <span class="px-2.5 py-1 rounded-full text-[11px] font-display font-bold ${c.isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slatecopy'}">
-                                                    ${c.costLabel}
-                                                </span>
+                                                <span class="px-2.5 py-1 rounded-full text-[11px] font-display font-bold ${c.isFree ? 'bg-emerald-50 text-emerald-700 border border-emerald-200/70' : 'bg-slate-100 text-slatecopy'}">${c.costLabel}</span>
                                                 <span class="font-display font-extrabold text-lg leading-none select-none" style="color: ${meta.accent};">+</span>
                                             </div>
                                         </div>
-
-                                        <!-- Focus & Provider Caption -->
-                                        <div class="text-xs font-display font-bold tracking-wide mb-1" style="color: ${meta.accent};">
-                                            ${c.focus} &bull; <span class="text-slatecopy font-medium">${c.provider}</span>
-                                        </div>
-
-                                        <!-- Program Title -->
-                                        <h3 class="font-display font-extrabold text-[1.08rem] text-ink leading-snug mb-2">
-                                            ${c.title}
-                                        </h3>
-
-                                        <!-- Short Description -->
-                                        <p class="text-xs sm:text-[13px] text-slatecopy leading-relaxed line-clamp-3">
-                                            ${c.desc}
-                                        </p>
+                                        <div class="text-xs font-display font-bold tracking-wide mb-1" style="color: ${meta.accent};">${c.focus} &bull; <span class="text-slatecopy font-medium">${c.provider}</span></div>
+                                        <h3 class="font-display font-extrabold text-[1.08rem] text-ink leading-snug mb-2">${c.title}</h3>
+                                        <p class="text-xs sm:text-[13px] text-slatecopy leading-relaxed line-clamp-3">${c.desc}</p>
                                     </div>
-
-                                    <!-- Bottom Metadata & Direct Link -->
                                     <div class="mt-5 pt-3.5 border-t border-slate-100 flex items-center justify-between gap-2 text-xs">
                                         <div class="flex items-center gap-2 text-slatecopy font-medium">
                                             <span class="inline-flex items-center gap-1">
@@ -735,10 +840,8 @@
                                                 Cert
                                             </span>
                                         </div>
-
                                         <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="font-display font-extrabold inline-flex items-center gap-1 hover:translate-x-0.5 transition-transform" style="color: ${meta.accent};">
-                                            <span>View Course</span>
-                                            <span>&rarr;</span>
+                                            <span>View Course</span><span>&rarr;</span>
                                         </a>
                                     </div>
                                 </div>
@@ -754,65 +857,45 @@
                             <tr class="hover:bg-slate-50/90 transition-colors">
                                 <td class="py-3.5 px-5">
                                     <div class="flex items-center gap-3">
-                                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: ${meta.iconBg};">
-                                            ${meta.svg}
-                                        </div>
+                                        <div class="w-8 h-8 rounded-lg flex items-center justify-center shrink-0" style="background: ${meta.iconBg};">${meta.svg}</div>
                                         <div>
                                             <div class="font-display font-bold text-ink text-sm">${c.title}</div>
                                             <div class="text-xs text-slatecopy">${c.provider} &bull; ${c.cert}</div>
                                         </div>
                                     </div>
                                 </td>
-                                <td class="py-3.5 px-4">
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-display font-bold" style="background: ${meta.softBg}; color: ${meta.accent};">
-                                        ${c.focus}
-                                    </span>
-                                </td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-display font-bold" style="background: ${meta.softBg}; color: ${meta.accent};">${c.focus}</span></td>
                                 <td class="py-3.5 px-4 text-xs font-medium text-ink whitespace-nowrap">${c.hours} hrs (${c.weeks} wks)</td>
-                                <td class="py-3.5 px-4">
-                                    <span class="px-2.5 py-1 rounded-full text-xs font-display font-bold ${c.isFree ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slatecopy'}">
-                                        ${c.costLabel}
-                                    </span>
-                                </td>
-                                <td class="py-3.5 px-5 text-right whitespace-nowrap">
-                                    <a href="${c.url}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-xs text-royal hover:underline">
-                                        Open &rarr;
-                                    </a>
-                                </td>
+                                <td class="py-3.5 px-4"><span class="px-2.5 py-1 rounded-full text-xs font-display font-bold ${c.isFree ? 'bg-emerald-50 text-emerald-700' : 'bg-slate-100 text-slatecopy'}">${c.costLabel}</span></td>
+                                <td class="py-3.5 px-5 text-right whitespace-nowrap"><a href="${c.url}" target="_blank" rel="noopener noreferrer" class="font-display font-bold text-xs text-royal hover:underline">Open &rarr;</a></td>
                             </tr>
                         `;
                     }).join("");
                 }
             }
 
-            // Sync UI Filter Controls with State
             function syncFilterControls() {
                 document.getElementById("searchInput").value = state.search;
                 document.getElementById("clearSearchBtn").classList.toggle("hidden", state.search.trim() === "");
-
                 document.querySelectorAll(".cost-btn").forEach(btn => {
                     const active = btn.dataset.cost === state.cost;
                     btn.className = active
                         ? "cost-btn flex-1 py-1.5 text-xs font-display font-bold rounded-lg bg-white text-ink shadow-2xs transition-all cursor-pointer"
                         : "cost-btn flex-1 py-1.5 text-xs font-display font-semibold rounded-lg text-slatecopy hover:text-ink transition-all cursor-pointer";
                 });
-
                 const focusDot = document.getElementById("focusDotIndicator");
                 const focusLabel = document.getElementById("focusDropdownLabel");
                 focusLabel.textContent = state.focus === "all" ? "Track: All" : `Track: ${state.focus}`;
                 const activeMeta = categoryMeta[state.focus];
                 focusDot.style.backgroundColor = activeMeta ? activeMeta.accent : "#4B1EE8";
-
                 document.querySelectorAll(".focus-opt").forEach(opt => {
                     const active = opt.dataset.focus === state.focus;
                     opt.className = active
                         ? "focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-bold text-royal bg-royal/5 flex items-center gap-2.5 cursor-pointer"
                         : "focus-opt w-full px-3.5 py-2 text-left text-xs font-display font-semibold text-ink hover:bg-slate-50 flex items-center gap-2.5 cursor-pointer";
                 });
-
                 const durLabel = document.getElementById("durDropdownLabel");
                 durLabel.textContent = state.maxHours === "all" ? "Time: Any" : `Time: ≤ ${state.maxHours}h`;
-
                 document.querySelectorAll(".dur-opt").forEach(opt => {
                     const active = opt.dataset.duration === state.maxHours;
                     opt.className = active
@@ -822,175 +905,40 @@
             }
 
             function resetAllFilters() {
-                state.search = "";
-                state.cost = "all";
-                state.focus = "all";
-                state.maxHours = "all";
-                syncFilterControls();
-                renderDirectory();
+                state.search = ""; state.cost = "all"; state.focus = "all"; state.maxHours = "all";
+                syncFilterControls(); renderDirectory();
             }
 
-            // Custom Popover Dropdowns
             const focusMenu = document.getElementById("focusDropdownMenu");
             const durMenu = document.getElementById("durDropdownMenu");
+            document.getElementById("focusDropdownBtn").addEventListener("click", e => { e.stopPropagation(); durMenu.classList.add("hidden"); focusMenu.classList.toggle("hidden"); });
+            document.getElementById("durDropdownBtn").addEventListener("click", e => { e.stopPropagation(); focusMenu.classList.add("hidden"); durMenu.classList.toggle("hidden"); });
+            document.addEventListener("click", () => { focusMenu.classList.add("hidden"); durMenu.classList.add("hidden"); });
 
-            document.getElementById("focusDropdownBtn").addEventListener("click", e => {
-                e.stopPropagation();
-                durMenu.classList.add("hidden");
-                focusMenu.classList.toggle("hidden");
-            });
+            document.getElementById("phonePrevBtn").addEventListener("click", () => { currentSlide = (currentSlide - 1 + phoneSlides.length) % phoneSlides.length; renderPhoneSlide(); });
+            document.getElementById("phoneNextBtn").addEventListener("click", () => { currentSlide = (currentSlide + 1) % phoneSlides.length; renderPhoneSlide(); });
+            document.querySelectorAll(".phone-dot").forEach(dot => dot.addEventListener("click", () => { currentSlide = Number(dot.dataset.slide); renderPhoneSlide(); }));
+            document.getElementById("phoneApplyTrackBtn").addEventListener("click", () => { state.focus = phoneSlides[currentSlide].focusFilter; syncFilterControls(); renderDirectory(); document.getElementById("directory").scrollIntoView({ behavior: "smooth" }); });
+            document.getElementById("phoneHomeResetBtn").addEventListener("click", () => { resetAllFilters(); document.getElementById("directory").scrollIntoView({ behavior: "smooth" }); });
 
-            document.getElementById("durDropdownBtn").addEventListener("click", e => {
-                e.stopPropagation();
-                focusMenu.classList.add("hidden");
-                durMenu.classList.toggle("hidden");
-            });
+            document.getElementById("navFreeBtn").addEventListener("click", () => { state.cost = "free"; syncFilterControls(); renderDirectory(); document.getElementById("directory").scrollIntoView({ behavior: "smooth" }); });
+            document.getElementById("navConsultingBtn").addEventListener("click", () => { state.focus = "Consulting"; syncFilterControls(); renderDirectory(); document.getElementById("directory").scrollIntoView({ behavior: "smooth" }); });
 
-            document.addEventListener("click", () => {
-                focusMenu.classList.add("hidden");
-                durMenu.classList.add("hidden");
-            });
-
-            // Phone Carousel Event Listeners
-            document.getElementById("phonePrevBtn").addEventListener("click", () => {
-                currentSlide = (currentSlide - 1 + phoneSlides.length) % phoneSlides.length;
-                renderPhoneSlide();
-            });
-
-            document.getElementById("phoneNextBtn").addEventListener("click", () => {
-                currentSlide = (currentSlide + 1) % phoneSlides.length;
-                renderPhoneSlide();
-            });
-
-            document.querySelectorAll(".phone-dot").forEach(dot => {
-                dot.addEventListener("click", () => {
-                    currentSlide = Number(dot.dataset.slide);
-                    renderPhoneSlide();
-                });
-            });
-
-            document.getElementById("phoneApplyTrackBtn").addEventListener("click", () => {
-                state.focus = phoneSlides[currentSlide].focusFilter;
-                syncFilterControls();
-                renderDirectory();
-                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
-            });
-
-            document.getElementById("phoneHomeResetBtn").addEventListener("click", () => {
-                resetAllFilters();
-                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
-            });
-
-            // Hero & Navbar Quick Shortcuts
-            function triggerFreeFilter() {
-                state.cost = "free";
-                syncFilterControls();
-                renderDirectory();
-                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
-            }
-
-            document.getElementById("heroQuickFreeBtn").addEventListener("click", triggerFreeFilter);
-            document.getElementById("navFreeBtn").addEventListener("click", triggerFreeFilter);
-            document.getElementById("navConsultingBtn").addEventListener("click", () => {
-                state.focus = "Consulting";
-                syncFilterControls();
-                renderDirectory();
-                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
-            });
-
-            // Directory Filter Inputs
-            document.getElementById("searchInput").addEventListener("input", e => {
-                state.search = e.target.value;
-                renderDirectory();
-            });
-
-            document.getElementById("clearSearchBtn").addEventListener("click", () => {
-                state.search = "";
-                syncFilterControls();
-                renderDirectory();
-            });
-
-            document.querySelectorAll(".cost-btn").forEach(btn => {
-                btn.addEventListener("click", () => {
-                    state.cost = btn.dataset.cost;
-                    syncFilterControls();
-                    renderDirectory();
-                });
-            });
-
-            document.querySelectorAll(".focus-opt").forEach(opt => {
-                opt.addEventListener("click", () => {
-                    state.focus = opt.dataset.focus;
-                    focusMenu.classList.add("hidden");
-                    syncFilterControls();
-                    renderDirectory();
-                });
-            });
-
-            document.querySelectorAll(".dur-opt").forEach(opt => {
-                opt.addEventListener("click", () => {
-                    state.maxHours = opt.dataset.duration;
-                    durMenu.classList.add("hidden");
-                    syncFilterControls();
-                    renderDirectory();
-                });
-            });
-
+            document.getElementById("searchInput").addEventListener("input", e => { state.search = e.target.value; renderDirectory(); });
+            document.getElementById("clearSearchBtn").addEventListener("click", () => { state.search = ""; syncFilterControls(); renderDirectory(); });
+            document.querySelectorAll(".cost-btn").forEach(btn => btn.addEventListener("click", () => { state.cost = btn.dataset.cost; syncFilterControls(); renderDirectory(); }));
+            document.querySelectorAll(".focus-opt").forEach(opt => opt.addEventListener("click", () => { state.focus = opt.dataset.focus; focusMenu.classList.add("hidden"); syncFilterControls(); renderDirectory(); }));
+            document.querySelectorAll(".dur-opt").forEach(opt => opt.addEventListener("click", () => { state.maxHours = opt.dataset.duration; durMenu.classList.add("hidden"); syncFilterControls(); renderDirectory(); }));
             document.getElementById("resetFiltersBtn").addEventListener("click", resetAllFilters);
             document.getElementById("emptyResetBtn").addEventListener("click", resetAllFilters);
 
-            // Grid vs List Toggle
             const viewCardsBtn = document.getElementById("viewCardsBtn");
             const viewListBtn = document.getElementById("viewListBtn");
+            viewCardsBtn.addEventListener("click", () => { viewMode = "cards"; viewCardsBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer"; viewListBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer"; renderDirectory(); });
+            viewListBtn.addEventListener("click", () => { viewMode = "list"; viewListBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer"; viewCardsBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer"; renderDirectory(); });
 
-            viewCardsBtn.addEventListener("click", () => {
-                viewMode = "cards";
-                viewCardsBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer";
-                viewListBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer";
-                renderDirectory();
-            });
-
-            viewListBtn.addEventListener("click", () => {
-                viewMode = "list";
-                viewListBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-bold bg-white text-ink shadow-2xs transition-all cursor-pointer";
-                viewCardsBtn.className = "inline-flex items-center gap-1.5 px-2.5 py-1 rounded-md text-xs font-display font-semibold text-slatecopy hover:text-ink transition-all cursor-pointer";
-                renderDirectory();
-            });
-
-            // Add Course Modal Logic
-            const modal = document.getElementById("addCourseModal");
-            document.getElementById("openAddModalBtn").addEventListener("click", () => modal.classList.remove("hidden"));
-            document.getElementById("closeAddModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-            document.getElementById("cancelAddModalBtn").addEventListener("click", () => modal.classList.add("hidden"));
-            modal.addEventListener("click", e => {
-                if (e.target === modal) modal.classList.add("hidden");
-            });
-
-            document.getElementById("addCourseForm").addEventListener("submit", e => {
-                e.preventDefault();
-                const isFree = document.getElementById("newCost").value === "free";
-                const newEntry = {
-                    id: courses.length + 1,
-                    title: document.getElementById("newTitle").value.trim(),
-                    provider: document.getElementById("newProvider").value.trim(),
-                    focus: document.getElementById("newFocus").value,
-                    hours: Number(document.getElementById("newHours").value),
-                    weeks: Number(document.getElementById("newWeeks").value),
-                    isFree: isFree,
-                    costLabel: isFree ? "Free" : "Paid / Aid",
-                    cert: "Verified Certificate",
-                    url: document.getElementById("newUrl").value.trim(),
-                    desc: document.getElementById("newDesc").value.trim()
-                };
-                courses.unshift(newEntry);
-                e.target.reset();
-                modal.classList.add("hidden");
-                resetAllFilters();
-                document.getElementById("directory").scrollIntoView({ behavior: "smooth" });
-            });
-
-            // Initial Render
             renderPhoneSlide();
+            renderLpOverview();
             renderDirectory();
         })();
     </script>
